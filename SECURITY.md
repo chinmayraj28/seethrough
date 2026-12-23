@@ -8,7 +8,7 @@ Opening a file must never run anything in it, send it anywhere, or let it affect
 
 ## How it is built
 
-**No server side.** The site is static files behind nginx, which answers GET and HEAD only and keeps no access log. There is nowhere to upload to.
+**No server side.** The site is static files on Vercel, with no functions and no database. There is nowhere to upload to. Like any host, Vercel can log which page was requested and from which address, but a file you open is never part of a request.
 
 **Two pages.** The page you see (the shell) never parses a file. It hands the file to a second page, `frame.html`, in an iframe, through a single message port.
 
@@ -44,7 +44,7 @@ The button on the home page starts a sealed frame and makes it attack its own wa
 - The walls are only as good as your browser. Keep it up to date.
 - A file could exploit a bug in a parser. It would then control the inside of its own frame: it could show you something false about itself, but not reach the page, your other files or your data.
 - In that same case, a browser without `Connection-Allowlist` (Firefox and Safari at the time of writing) could be made to leak data through early connections, a little at a time. An ordinary file cannot do this, only one that has taken over a parser.
-- In those browsers, such a frame could also request a page from this site with data in the address. The server keeps no access log, but a proxy in front of it might.
+- In those browsers, such a frame could also request a page from this site with data in the address. The host may log that address. The Docker image keeps no access log.
 - A very heavy file can make the tab slow. You can stop it, and your other tabs are not affected.
 - Seethrough is not a virus scanner. It tells you what it sees. A file with no warnings is not proven safe to open elsewhere.
 - "Save a copy" gives you the original bytes, unchanged.

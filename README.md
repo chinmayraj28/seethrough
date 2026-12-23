@@ -4,6 +4,8 @@ See what's inside any file, in your browser. Drop in a document, a photo, a 3D m
 
 ![Seethrough](public/og.jpg)
 
+**Try it: [seethrough.chinmayraj.tech](https://seethrough.chinmayraj.tech)**
+
 ## 3D models, CAD, molecules and maps of points
 
 STEP, OBJ, glTF, PDB, DXF, STL, MOL, G-code, LAS and more. Models without colours of their own are drawn the way a baggage scanner would see them.
@@ -48,14 +50,16 @@ npm run samples
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. To run it the way it is deployed:
+`npm run build` writes the site to `dist/`. The public site is on Vercel, set up by `vercel.json`, which `node scripts/vercel.mjs` writes from `server/headers.mjs`. If you deploy your own copy, change the addresses in that script first, or Chrome will refuse to load the viewers.
+
+To run it yourself in a container:
 
 ```bash
 docker build -t seethrough .
 docker run --rm -p 8088:8080 --read-only --tmpfs /tmp --cap-drop ALL seethrough
 ```
 
-It must be served with the headers in `server/headers.mjs`, because they are what seals the frame. The Docker image does this for you.
+It must be served with the headers in `server/headers.mjs`, because they are what seals the frame. The Docker image and `vercel.json` do this for you.
 
 ## Test it
 
@@ -79,7 +83,7 @@ index.html, src/shell    the page you see: the belt, dropping files, the viewer'
 frame.html, src/frame    the sealed frame: works out the type, picks a view, reports findings
 src/renderers            one file per view
 src/core                 shared: file types, detection, messages
-server/headers.mjs       every response header, used by dev, preview and nginx
+server/headers.mjs       every response header, used by preview, nginx and Vercel
 ```
 
 The belt on the home page is drawn by a small X-ray renderer in `src/shell/xray.ts`. It adds up how much material each ray passes through and colours the result by density, which is how the real machines work.

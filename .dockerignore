@@ -11,3 +11,4 @@ graphify-out
 .DS_Store
 .claude
 public/samples/key.pem
+.env*

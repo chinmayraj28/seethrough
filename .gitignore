@@ -13,3 +13,5 @@ public/samples/key.pem
 public/licences.txt
 # Throwaway keys. make_cert.sh makes them again.
 tests/fixtures/data/*.key
+.vercel
+.env*

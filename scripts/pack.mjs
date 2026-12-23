@@ -25,13 +25,17 @@ server {
     try_files $uri =404;
 ${add(assets, '    ')}
   }
-  location = /frame.html {
-${add({ ...frame, 'Connection-Allowlist': allowlist('$http_host') }, '    ')}
+  location = / {
+    try_files /index.html =404;
+${add(shell, '    ')}
+  }
+  location = /index.html {
+${add(shell, '    ')}
   }
   location = /healthz { default_type text/plain; return 200 "ok"; }
   location / {
-    try_files $uri $uri/index.html =404;
-${add(shell, '    ')}
+    try_files $uri =404;
+${add({ ...frame, 'Connection-Allowlist': allowlist('$http_host') }, '    ')}
   }
   location ~ /\\. { return 404; }
 }

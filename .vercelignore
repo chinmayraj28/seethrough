@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-*
+build-conf
+shots
+test-results
+playwright-report
+tests/fixtures
+graphify-out
+.git
+.vercel
+.github
+.DS_Store
+.claude
+public/samples/key.pem
+.env*

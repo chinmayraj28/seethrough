@@ -1,5 +1,5 @@
-// The one place response headers are defined. `vite preview` and the nginx
-// config used in production are both built from this file.
+// The one place response headers are defined. `vite preview`, vercel.json and the
+// nginx config are all built from this file.
 
 const csp = (rules) =>
   Object.entries(rules)
@@ -84,10 +84,15 @@ export const assets = {
 // Closes what CSP leaves open: preconnect, DNS lookups, peer connections and
 // links to this site with data in the address. The frame may fetch its own
 // scripts and nothing else. Chrome enforces it; other browsers ignore it so far.
-export const allowlist = (host) => `("https://${host}/assets/*" "http://${host}/assets/*")`;
+export const allowlist = (...hosts) => `(${hosts.flatMap((h) => [`"https://${h}/assets/*"`, `"http://${h}/assets/*"`]).join(' ')})`;
 
+/**
+ * Only the home page gets the page's own rules. Everything else gets the sealed
+ * ones, so an odd spelling of frame.html that a server still understands
+ * ("/frame%2Ehtml") comes with its walls.
+ */
 export function headersFor(path, host) {
   if (path.startsWith('/assets/')) return assets;
-  if (path === '/frame.html' || path === '/frame') return { ...frame, 'Connection-Allowlist': allowlist(host) };
-  return shell;
+  if (path === '/' || path === '/index.html') return shell;
+  return { ...frame, 'Connection-Allowlist': allowlist(host) };
 }

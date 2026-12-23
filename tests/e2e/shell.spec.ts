@@ -3,10 +3,13 @@ import { expect, test, type Page } from '@playwright/test';
 const frame = (p: Page) => p.frameLocator('.frames iframe:not([hidden])');
 const put = (p: Page, name: string, body: string | Buffer) => p.setInputFiles('#pick', { name, mimeType: '', buffer: Buffer.from(body) });
 
+const home = new URL(process.env.BASE_URL ?? 'http://localhost').hostname;
+const away = (url: string) => { const u = new URL(url); return /^(https?|wss?):$/.test(u.protocol) && u.hostname !== home; };
+
 /** Records anything that leaves for another host, and any console error. */
 function watch(p: Page) {
   const out: string[] = [];
-  p.on('request', (r) => { const u = new URL(r.url()); if (/^(https?|wss?):$/.test(u.protocol) && u.hostname !== 'localhost') out.push(r.url()); });
+  p.on('request', (r) => { if (away(r.url())) out.push(r.url()); });
   p.on('pageerror', (e) => out.push(`error: ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error') out.push(`console: ${m.text()}`); });
   return out;
@@ -14,7 +17,7 @@ function watch(p: Page) {
 
 test('the sealed frame cannot break out', async ({ page }) => {
   const sent: string[] = [];
-  page.on('requestfinished', (r) => { if (!r.url().startsWith('http://localhost') && r.url().startsWith('http')) sent.push(r.url()); });
+  page.on('requestfinished', (r) => { if (away(r.url())) sent.push(r.url()); });
   await page.goto('/');
   await page.click('#attack');
   await expect(page.locator('#attack')).toHaveText('Attack it again', { timeout: 20_000 });
@@ -28,7 +31,7 @@ test('the sealed frame cannot break out', async ({ page }) => {
 test('the break-in test notices when a wall is missing', async ({ page }) => {
   // Same attacks, but with the policy removed and the frame given its origin.
   await page.route('**/*', async (r) => {
-    if (!r.request().url().startsWith('http://localhost')) return r.fulfill({ status: 200, body: 'ok' });
+    if (away(r.request().url())) return r.fulfill({ status: 200, body: 'ok' });
     const res = await r.fetch();
     const headers = { ...res.headers() };
     delete headers['content-security-policy'];

@@ -17,6 +17,8 @@ server {
   gzip_static on;
   gzip_vary on;
   client_max_body_size 1k;
+  # The host is copied into a header below, so it has to look like one.
+  if ($http_host !~* "^[a-z0-9.-]+(:[0-9]+)?$") { return 400; }
   if ($request_method !~ ^(GET|HEAD)$) { return 405; }
 
   location /assets/ {

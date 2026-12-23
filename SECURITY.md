@@ -29,7 +29,7 @@ WebRTC is not covered by CSP, so its constructors are also removed before a file
 
 **The shell does not trust the frame.** Every message is checked and rebuilt field by field, and a frame that sends too many is stopped. Close removes every frame at once and does not wait for them. The shell enforces Trusted Types with no policies, so it cannot create markup from a string at all. A frame can only ask for one new frame at a time, up to 16 deep.
 
-**Markup from files is cleaned.** Inside the frame, HTML taken from documents goes through DOMPurify or into a further iframe with scripts turned off. Markup can change meaning when it is written out and parsed again, so a page is only shown once the exact text the browser will parse has nothing live left in it. Styles that come from a file are kept in a shadow root or a frame of their own, so they cannot hide a warning.
+**Markup from files is cleaned.** Inside the frame, HTML taken from documents goes through DOMPurify or into a further iframe with scripts turned off. Markup can change meaning when it is written out and parsed again, so a page is only shown once the exact text the browser will parse has nothing live left in it. Browsers also skim that text for links before they build the page, so any tag of that kind still in it, in a comment for example, is turned into plain text. Styles that come from a file are kept in a shadow root or a frame of their own, so they cannot hide a warning.
 
 **Nothing is executed.** Macros, PDF JavaScript, notebooks, pickles and programs are read as data. Pickles are disassembled and never loaded.
 

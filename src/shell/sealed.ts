@@ -15,20 +15,25 @@ export function sealed(title: string, on: (m: ToShell) => void, dead: (why: stri
   const { port1, port2 } = new MessageChannel();
   let given = false;
   const hello = (e: MessageEvent) => {
-    if (given || e.source !== el.contentWindow || e.data !== 'seethrough-frame') return;
+    if (e.source !== el.contentWindow || !calm() || given || e.data !== 'seethrough-frame') return;
     given = true;
     clearTimeout(slow);
-    window.removeEventListener('message', hello);
     el.contentWindow!.postMessage('seethrough', '*', [port2]);
   };
   // A working viewer sends a handful of messages. Counting comes before reading,
   // because reading a huge message is itself the cost.
   let since = 0, count = 0;
   const shut = () => { clearTimeout(slow); window.removeEventListener('message', hello); port1.onmessage = null; port1.close(); el.remove(); };
-  port1.onmessage = (e) => {
+  const calm = (): boolean => {
     const now = performance.now();
     if (now - since > 1000) { since = now; count = 0; }
-    if (++count > MOST) { shut(); dead('This file made its viewer misbehave, so it was stopped.'); return; }
+    if (++count <= MOST) return true;
+    shut();
+    dead('This file made its viewer misbehave, so it was stopped.');
+    return false;
+  };
+  port1.onmessage = (e) => {
+    if (!calm()) return;
     const m = readFromFrame(e.data);
     if (m) on(m);
   };

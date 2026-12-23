@@ -1,0 +1,11 @@
+From: <x>
+Subject: s
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="B"; type="text/html"
+
+--B
+Content-Type: text/html; charset=utf-8
+Content-Location: http://x.test/
+
+<!doctype html><body>hi<svg><title><!--</title><link rel=preconnect href="https://v-mhtml.localhost:4999">--></title></svg>
+--B--

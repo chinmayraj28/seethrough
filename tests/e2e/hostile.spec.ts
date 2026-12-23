@@ -15,6 +15,19 @@ for (const f of ['mutation.html', 'mutation.eml', 'sheet.mhtml', 'cidsheet.eml']
       expect(await x.evaluate(() => document.querySelectorAll('link, script, iframe, object, embed, base, meta, template').length)).toBe(0);
   });
 
+// Chrome skims the raw text for links before it builds the page, and connects early.
+// So the text itself is checked: the browser these tests use never connects early,
+// and Chrome's allowlist header would hide the leak.
+for (const f of ['lookahead.html', 'lookahead-2.html', 'lookahead.eml', 'lookahead.mhtml', 'lookahead.xhtml', 'mutation.html'])
+  test(`${f} has no tag in its text that a browser could act on early`, async ({ page }) => {
+    await page.goto('/');
+    await page.setInputFiles('#pick', dir + f);
+    await shown(page);
+    const text = await frame(page).locator('iframe[srcdoc]').first().getAttribute('srcdoc');
+    expect(text!.length).toBeGreaterThan(20);
+    expect(text).not.toMatch(/<\/?(?:script|iframe|frame|object|embed|base|meta|link|template)\b/i);
+  });
+
 test('the page hidden inside a page is reported', async ({ page }) => {
   await page.goto('/');
   await page.setInputFiles('#pick', dir + 'mutation.html');
@@ -83,6 +96,17 @@ test('a long name leaves Close on the screen', async ({ page }) => {
     const box = (await page.getByRole('button', { name: 'Close' }).boundingBox())!;
     expect(box.x + box.width).toBeLessThanOrEqual(width);
   }
+});
+
+test('a frame that floods the window instead of its port is stopped', async ({ page }) => {
+  await page.goto('/');
+  await page.setInputFiles('#pick', { name: 'a.txt', mimeType: '', buffer: Buffer.from('x') });
+  await shown(page);
+  const inside = page.frames().find((f) => f.url().endsWith('/frame.html'))!;
+  await inside.evaluate(() => { const big = 'x'.repeat(5e6); setInterval(() => { for (let i = 0; i < 20; i++) parent.postMessage(big, '*'); }, 1); }).catch(() => {});
+  await expect(page.locator('.sweep')).toContainText('it was stopped', { timeout: 8000 });
+  await page.getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('#view')).toBeHidden();
 });
 
 test('a frame that floods the page is stopped', async ({ page }) => {

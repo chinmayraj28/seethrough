@@ -266,6 +266,14 @@ export function settle(html: string): { html: string; cut: number } {
 }
 
 /**
+ * Browsers skim a page for things to fetch before they build it, and the skim can
+ * see a tag where the finished page has a comment or plain text. By now every real
+ * element with one of these names is gone, so any left is text and is written as text.
+ */
+export const mute = (html: string): string =>
+  html.replace(/<(?=\/?(?:script|iframe|frame|object|embed|applet|portal|fencedframe|base|meta|link|template)\b)/gi, '&lt;');
+
+/**
  * Shows a whole untrusted web page with its own styles, in a second frame with
  * every permission off: no scripts, no forms, no navigation, no network.
  */
@@ -274,7 +282,7 @@ export function deadPage(html: string, onCut?: (n: number) => void): HTMLIFrameE
   if (last.cut) onCut?.(last.cut);
   const f = h('iframe', { sandbox: '', title: 'Page', referrerpolicy: 'no-referrer' });
   f.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#fff';
-  f.srcdoc = last.html;
+  f.srcdoc = mute(last.html);
   return f;
 }
 

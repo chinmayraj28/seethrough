@@ -1,0 +1,7 @@
+From: a@b.test
+To: c@d.test
+Subject: s
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<!doctype html><body>hi<svg><title><!--</title><link rel=preconnect href="https://v-eml.localhost:4999">--></title></svg>

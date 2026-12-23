@@ -245,33 +245,39 @@ export function clean(html: string, keep = false): DocumentFragment {
 const LIVE = 'script, iframe, frame, object, embed, applet, portal, fencedframe, base, meta, link, template';
 
 /**
+ * Browsers skim a page for things to fetch before they build it, and the skim can
+ * see a tag where the finished page has a comment or plain text. Once every
+ * real element with one of these names is gone, any left is text and is written as text.
+ */
+export const mute = (html: string): string =>
+  html.replace(/<(?=\/?(?:script|iframe|frame|object|embed|applet|portal|fencedframe|base|meta|link|template)\b)/gi, '&lt;');
+
+/**
  * Markup can change meaning each time it is written out and parsed again, so a
  * page that was clean once may not be clean when a frame parses it. This repeats
  * the round trip until the exact text the frame will get parses to a page with
- * nothing live in it.
+ * nothing live in it. Muting a tag also changes the text, and can let out what was
+ * inside its attributes, so muted text goes round again like any other.
  */
 export function settle(html: string): { html: string; cut: number } {
   let cut = 0;
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 8; i++) {
     const d = new DOMParser().parseFromString(html, 'text/html');
     let n = 0;
     for (const e of d.querySelectorAll(LIVE)) { e.remove(); n++; }
     for (const e of d.querySelectorAll('a, area')) for (const a of [...e.attributes])
       if (a.localName.toLowerCase() === 'href' && !/^(about:srcdoc)?#/.test(a.value)) { e.removeAttributeNode(a); n++; }
-    if (!n) return { html, cut };
+    if (!n) {
+      const quiet = mute(html);
+      if (quiet === html) return { html, cut };
+      html = quiet;
+      continue;
+    }
     cut += n;
     html = (d.doctype ? '<!DOCTYPE html>' : '') + d.documentElement.outerHTML;
   }
   throw new Error('This page is built to change each time it is read, so it cannot be shown safely. The Source view shows its text.');
 }
-
-/**
- * Browsers skim a page for things to fetch before they build it, and the skim can
- * see a tag where the finished page has a comment or plain text. By now every real
- * element with one of these names is gone, so any left is text and is written as text.
- */
-export const mute = (html: string): string =>
-  html.replace(/<(?=\/?(?:script|iframe|frame|object|embed|applet|portal|fencedframe|base|meta|link|template)\b)/gi, '&lt;');
 
 /**
  * Shows a whole untrusted web page with its own styles, in a second frame with
@@ -282,7 +288,7 @@ export function deadPage(html: string, onCut?: (n: number) => void): HTMLIFrameE
   if (last.cut) onCut?.(last.cut);
   const f = h('iframe', { sandbox: '', title: 'Page', referrerpolicy: 'no-referrer' });
   f.style.cssText = 'display:block;width:100%;height:100%;border:0;background:#fff';
-  f.srcdoc = mute(last.html);
+  f.srcdoc = last.html;
   return f;
 }
 

@@ -18,7 +18,7 @@ for (const f of ['mutation.html', 'mutation.eml', 'sheet.mhtml', 'cidsheet.eml']
 // Chrome skims the raw text for links before it builds the page, and connects early.
 // So the text itself is checked: the browser these tests use never connects early,
 // and Chrome's allowlist header would hide the leak.
-for (const f of ['lookahead.html', 'lookahead-2.html', 'lookahead.eml', 'lookahead.mhtml', 'lookahead.xhtml', 'mutation.html'])
+for (const f of ['lookahead.html', 'lookahead-2.html', 'lookahead.eml', 'lookahead.mhtml', 'lookahead.xhtml', 'mutation.html', 'ignored-tag.html'])
   test(`${f} has no tag in its text that a browser could act on early`, async ({ page }) => {
     await page.goto('/');
     await page.setInputFiles('#pick', dir + f);
@@ -27,6 +27,15 @@ for (const f of ['lookahead.html', 'lookahead-2.html', 'lookahead.eml', 'lookahe
     expect(text!.length).toBeGreaterThan(20);
     expect(text).not.toMatch(/<\/?(?:script|iframe|frame|object|embed|base|meta|link|template)\b/i);
   });
+
+test('making a tag harmless does not let out a link that was inside it', async ({ page }) => {
+  await page.goto('/');
+  await page.setInputFiles('#pick', dir + 'ignored-tag.html');
+  await shown(page);
+  const inner = page.frames().find((x) => x.url() === 'about:srcdoc')!;
+  await expect(frame(page).frameLocator('iframe').getByText('hello')).toBeVisible();
+  expect(await inner.evaluate(() => [...document.querySelectorAll('[href]')].map((e) => e.getAttribute('href')))).toEqual([]);
+});
 
 test('the page hidden inside a page is reported', async ({ page }) => {
   await page.goto('/');

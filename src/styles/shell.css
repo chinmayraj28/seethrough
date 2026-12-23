@@ -79,6 +79,7 @@ b.dense, .wall .dense { color: var(--blue-ink); }
 .ghost { position: fixed; width: 1px; height: 1px; opacity: 0; border: 0; pointer-events: none; }
 footer { padding: 28px clamp(16px, 3vw, 32px) 40px; border-top: 1px solid var(--line); color: var(--ink-2); }
 footer p { margin: 0; max-width: 80ch; }
+footer .by { margin-bottom: 8px; color: var(--ink); font-weight: 700; }
 
 /* ---- an open file */
 .view { position: fixed; inset: 0; z-index: 20; background: var(--paper); display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }

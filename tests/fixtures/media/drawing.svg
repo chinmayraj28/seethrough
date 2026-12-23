@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 200" onload="alert(1)"><script>alert(2)</script><rect width="300" height="200" fill="#e4ebea"/><circle cx="110" cy="100" r="60" fill="#1c5fc4"/><image href="https://tracker.example/p.png" width="10" height="10"/><rect x="170" y="50" width="90" height="100" fill="#e8850c"/></svg>

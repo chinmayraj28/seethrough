@@ -1,0 +1,4 @@
+# Disk DescriptorFile
+version=1
+createType="monolithicFlat"
+RW 5100 FLAT "server-flat.vmdk" 0

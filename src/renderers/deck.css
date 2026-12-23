@@ -1,0 +1,25 @@
+/* slides, for PowerPoint and OpenDocument */
+.deck { height: 100%; overflow: auto; background: var(--paper-2); }
+.deck-in { width: max-content; min-width: 100%; padding: 12px 0 40px; display: flex; flex-direction: column; align-items: center; }
+.slide { position: relative; flex: none; overflow: hidden; background: #fff; color: #000; color-scheme: light; box-shadow: 0 1px 3px rgb(13 31 42 / 0.25); font: 18pt/1.2 Arial, Helvetica, sans-serif; }
+.slide-no { align-self: center; margin: 14px 0 6px; font-size: 13px; }
+.slide-notes { width: 0; min-width: min(100%, 720px); padding: 10px 12px; font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+.slide-notes p { margin: 0 0 6px; font-size: inherit !important; color: inherit !important; }
+.slide-notes span { font-size: inherit !important; color: inherit !important; }
+.slide .at { position: absolute; }
+.slide .group { display: contents; }
+.slide .at > .in { height: 100%; display: flex; flex-direction: column; justify-content: var(--v, flex-start); padding: 0.13cm 0.25cm; }
+.slide p { margin: 0; }
+.slide ul, .slide ol { margin: 0; padding-left: 1.2em; }
+.slide table { border-collapse: collapse; width: 100%; height: 100%; table-layout: fixed; }
+.slide .gone { width: 100%; height: 100%; display: grid; place-content: center; text-align: center; background: #f4f6f6; border-color: #b7c3c6; color: #4a5f6b; }
+.slide .tx { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-wrap: break-word; }
+.slide .tx > div { white-space: pre-wrap; }
+.slide .shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.slide .bu { display: inline-block; text-indent: 0; white-space: pre; }
+.slide a { color: inherit; text-decoration: underline; }
+.slide .data { font-size: 11pt; padding: 8px; overflow: hidden; background: #f4f6f6; color: #14181b; height: 100%; }
+.slide .data table { width: auto; height: auto; table-layout: auto; font-size: 10pt; }
+.slide .data :is(td, th) { padding: 2px 8px; border-bottom: 1px solid #c6d2d3; text-align: right; }
+.slide .data :is(td, th):first-child { text-align: left; }
+.slide .at > .in.mid { --v: center; text-align: center; }

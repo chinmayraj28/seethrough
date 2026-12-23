@@ -1,0 +1,7 @@
+// settings
+{
+  name: 'dredger', /* unquoted */
+  hex: 0xFF, plus: +1.5, dot: .5,
+  list: [1, 2, 3,],
+  inf: Infinity,
+}

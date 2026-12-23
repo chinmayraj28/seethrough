@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Seethrough: see what's inside any file</title>
+    <meta name="description" content="Drop any file and look inside it, right in your browser. Documents, photos, 3D models, databases, archives and hundreds more. Nothing is uploaded and nothing in the file is run." />
+    <meta name="theme-color" content="#f1f5f4" />
+    <meta property="og:title" content="See what's inside any file" />
+    <meta property="og:description" content="Drop it in and look. Nothing is uploaded, and nothing in the file is run." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://seethrough.chinmayraj.tech/" />
+    <meta property="og:image" content="https://seethrough.chinmayraj.tech/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script type="module" src="/src/shell/main.ts"></script>
+  </head>
+  <body>
+    <div id="home">
+      <header class="top">
+        <a class="mark" href="/">Seethrough</a>
+        <button id="invert" class="plain" aria-pressed="false">Invert</button>
+        <a class="plain" href="https://github.com/chinmayraj28/seethrough">Source</a>
+      </header>
+      <main>
+        <section class="hero">
+          <div class="say">
+            <h1>See what's inside any file.</h1>
+            <div class="side">
+            <p><span class="mouse">Drop it anywhere on this page.</span> It opens right here, in your browser, and never leaves your device.</p>
+            <div class="go">
+              <label class="pick"><input id="pick" type="file" multiple /><span>Choose files</span></label>
+              <span class="or">or paste one</span>
+            </div>
+            </div>
+            <p id="problem" class="problem" role="alert"></p>
+          </div>
+          <div id="belt" class="belt" role="group" aria-label="Sample files on a scanner belt. Press one to open it."></div>
+        </section>
+
+        <section class="kinds" aria-labelledby="kinds-h">
+          <div class="kinds-top">
+            <h2 id="kinds-h"><span id="count">Hundreds of</span> file types. The rest open as bytes.</h2>
+            <p>Colours work like the scanner's. <b class="text">Orange</b> is text, <b class="mixed">green</b> is structured data, <b class="dense">blue</b> is packed tight.</p>
+            <div class="ask">
+              <label for="find">Does it open</label>
+              <input id="find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="docx" maxlength="24" />
+              <output id="found" for="find"></output>
+            </div>
+          </div>
+          <ul id="wall" class="wall"></ul>
+        </section>
+
+        <section class="seal" aria-labelledby="seal-h">
+          <div>
+            <h2 id="seal-h">The file can't get out.</h2>
+            <p>Each file opens in a sealed frame. Your browser gives that frame no network, no cookies, no storage and no way to touch this page. When you close the file, the frame is destroyed.</p>
+            <p>Nothing inside a file is run. Macros, scripts and programs are only ever read, and you are told when they are there.</p>
+            <p>You don't have to take that on trust. This button makes a sealed frame attack its own walls, here, in your browser.</p>
+            <button id="attack" class="btn-big">Try to break out</button>
+          </div>
+          <ol id="attacks" class="attacks" aria-live="polite"></ol>
+        </section>
+      </main>
+      <footer>
+        <p>There is no upload, no account and no tracking. The page is a set of static files, and <a href="https://github.com/chinmayraj28/seethrough">all of the code is public</a>. It stands on <a href="/licences.txt">many open source libraries</a>.</p>
+      </footer>
+    </div>
+    <div id="view" class="view" hidden></div>
+    <div id="drop" class="drop" hidden><b>Drop to open</b></div>
+    <noscript><p class="problem">Seethrough reads files with JavaScript inside your browser, so it needs JavaScript switched on.</p></noscript>
+  </body>
+</html>

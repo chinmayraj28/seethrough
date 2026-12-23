@@ -1,0 +1,58 @@
+/* Colours come from baggage scanners: orange for organic matter, green for
+   mixed, blue for metal. Red is only ever used for a detection. */
+@import '@fontsource/b612/latin-400.css';
+@import '@fontsource/b612/latin-700.css';
+@import '@fontsource/b612-mono/latin-400.css';
+
+:root {
+  color-scheme: light;
+  --paper: #f1f5f4;
+  --paper-2: #e4ebea;
+  --card: #fbfdfc;
+  --ink: #0d1f2a;
+  --ink-2: #4a5f6b;
+  --line: #c6d2d3;
+  --orange: #e8850c;
+  --green: #3d9c48;
+  --blue: #1c5fc4;
+  --orange-ink: #9c5200;
+  --green-ink: #226b2c;
+  --blue-ink: #174fa5;
+  --empty: #dbe4e4;
+  --red: #d4213a;
+  --red-ink: #b3152c;
+  --select: #ffd79a;
+  --blend: multiply;
+  --sans: 'B612', 'Verdana', sans-serif;
+  --mono: 'B612 Mono', 'Menlo', monospace;
+}
+
+:root[data-invert] {
+  color-scheme: dark;
+  --paper: #060c10;
+  --paper-2: #101a20;
+  --card: #0b1419;
+  --ink: #e6f0ef;
+  --ink-2: #93a8ae;
+  --line: #24343c;
+  --orange: #ff9d2e;
+  --green: #55c463;
+  --blue: #4b8dff;
+  --orange-ink: #ffb45e;
+  --green-ink: #7bd987;
+  --blue-ink: #86b3ff;
+  --empty: #16232a;
+  --red: #ff4b62;
+  --red-ink: #ff8595;
+  --select: #6b430b;
+  --blend: screen;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.5 var(--sans); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+::selection { background: var(--select); }

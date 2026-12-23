@@ -1,0 +1,25 @@
+.pdf { background: var(--paper-2); }
+.pdf-list { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 16px 8px; width: max-content; min-width: 100%; --scale-round-x: 1px; --scale-round-y: 1px; --total-scale-factor: 1; }
+.pdf-page { position: relative; flex: none; width: calc(var(--w) * var(--total-scale-factor) * 1px); height: calc(var(--h) * var(--total-scale-factor) * 1px); background: #fff; color: #14181b; box-shadow: 0 1px 3px rgb(13 31 42 / 0.25); }
+.pdf-page canvas { display: block; width: 100%; height: 100%; }
+.pdf-bad { padding: 32px; margin: 0; }
+.pdf-no { width: 64px; text-align: right; }
+.pdf-find { width: 150px; margin-left: auto; }
+.pdf-group { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.pdf-lock { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+.pdf-files { flex-basis: 100%; max-height: 30vh; overflow: auto; }
+.pdf-files p { margin: 6px 0; }
+.pdf-link { position: absolute; z-index: 2; border: 0; padding: 0; background: none; }
+.pdf-link:hover { background: rgb(28 95 196 / 0.14); }
+/* text over the picture of the page, so it can be selected (after pdf.js's own viewer) */
+.textLayer { position: absolute; inset: 0; overflow: clip; line-height: 1; letter-spacing: normal; word-spacing: normal; text-align: initial; text-size-adjust: none; transform-origin: 0 0; --min-font-size: 1; --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv: calc(1 / var(--min-font-size)); }
+.textLayer :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+.textLayer > :not(.markedContent), .textLayer .markedContent span:not(.markedContent) { --font-height: 0; font-size: calc(var(--text-scale-factor) * var(--font-height)); --scale-x: 1; --rotate: 0deg; transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)); }
+.textLayer .markedContent { display: contents; }
+.textLayer ::selection { background: rgb(28 95 196 / 0.3); color: transparent; }
+.textLayer br::selection { background: transparent; }
+::highlight(pdf-hit) { background-color: rgb(232 133 12 / 0.35); }
+::highlight(pdf-now) { background-color: rgb(232 133 12 / 0.75); }
+@media (max-width: 760px) {
+  .pdf-find { width: auto; flex: 1; min-width: 90px; margin-left: 0; }
+}

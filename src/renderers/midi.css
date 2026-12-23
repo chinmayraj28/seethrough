@@ -1,0 +1,18 @@
+.roll { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 260px; }
+.roll > .media { min-width: 0; }
+.roll .notes { position: absolute; inset: 0; overflow: auto; }
+.roll .notes > div { position: relative; }
+.roll canvas { position: sticky; left: 0; top: 0; display: block; cursor: pointer; touch-action: pan-x pan-y; }
+.roll aside { border-left: 1px solid var(--line); background: var(--card); overflow: auto; padding: 14px 0; font-size: 13.5px; }
+.roll aside h2 { font-size: 14px; margin: 0; padding: 0 16px 8px; }
+.roll aside label { display: grid; grid-template-columns: 16px 12px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 16px; }
+.roll aside label:hover { background: var(--paper-2); }
+.roll aside input { width: 15px; height: 15px; margin: 0; accent-color: var(--ink); }
+.roll aside i { width: 12px; height: 12px; border-radius: 2px; }
+.roll aside span span { display: block; color: var(--ink-2); font-size: 12.5px; }
+.roll aside label > span { overflow-wrap: anywhere; }
+.roll .when { font: 13.5px/1 var(--mono); min-width: 13ch; }
+@media (max-width: 760px) {
+  .roll { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 3fr) minmax(0, 1.4fr); }
+  .roll aside { border-left: 0; border-top: 1px solid var(--line); }
+}

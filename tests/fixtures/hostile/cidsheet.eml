@@ -1,0 +1,17 @@
+From: Bank <a@bank.test>
+To: you@x.test
+Subject: Invoice
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="B"
+
+--B
+Content-Type: text/html
+
+<html><head><link rel=stylesheet href="cid:s"></head><body>Your invoice</body></html>
+--B
+Content-Type: image/svg+xml
+Content-ID: <s>
+Content-Disposition: inline; filename=a.svg
+
+<svg xmlns="http://www.w3.org/2000/svg"></style><link rel=preconnect href="https://eml-cid-sheet.localhost:4999"></svg>
+--B--

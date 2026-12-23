@@ -1,0 +1,15 @@
+.watch { height: 100%; display: grid; place-items: center; background: #000; }
+.watch video { max-width: 100%; max-height: 100%; width: 100%; height: 100%; object-fit: contain; }
+.tracks { height: 100%; overflow: auto; padding: 32px 24px; }
+.tracks > div { width: min(860px, 100%); margin: 0 auto; }
+.tracks h1 { font-size: 22px; margin: 0 0 8px; }
+.tracks h2 { font-size: 15px; margin: 28px 0 8px; }
+.tracks p { margin: 0; max-width: 62ch; color: var(--ink-2); }
+.tracks .wide { overflow-x: auto; }
+.tracks table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.tracks :is(th, td) { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tracks th { font-weight: 400; color: var(--ink-2); }
+.tracks audio { width: 100%; margin-top: 20px; }
+.tracks li { margin: 4px 0; }
+.tracks ul { margin: 0; padding: 0; list-style: none; }
+@media (max-width: 760px) { .tracks { padding: 24px 16px; } .tracks :is(th, td) { padding-right: 12px; } .tracks :is(th, td):nth-child(3) { min-width: 150px; } }

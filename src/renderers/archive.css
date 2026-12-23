@@ -1,0 +1,9 @@
+.pack { overflow: auto; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; align-items: center; }
+.folder { font-weight: 700; color: var(--ink); text-decoration: none; }
+.folder:hover { text-decoration: underline; }
+.mat-text { color: var(--orange-ink); }
+.mat-mixed { color: var(--green-ink); }
+.mat-dense { color: var(--blue-ink); }
+.mat-none { color: var(--ink); }
+@media (max-width: 760px) { .rows .when { display: none; } .tools .field.push { margin-left: 0; width: 100%; } }

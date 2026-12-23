@@ -1,0 +1,106 @@
+From: Imogen Marsh <imogen@example.com>
+To: desk@example.com
+Subject: Gauge replaced =?utf-8?b?4oCUIE3DvGxsZXI=?=
+Date: Thu, 15 Jan 2026 09:30:00 +0000
+Reply-To: other@elsewhere.example
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============5817866378320176313=="
+
+--===============5817866378320176313==
+Content-Type: multipart/alternative;
+ boundary="===============1801153336782095067=="
+
+--===============1801153336782095067==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+The gauge was replaced.
+
+See https://example.com/gauge
+
+--===============1801153336782095067==
+MIME-Version: 1.0
+Content-Type: multipart/related;
+ boundary="===============7884890943783771212=="
+
+--===============7884890943783771212==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><h2 style=3D"color:#1c5fc4">Gauge replaced</h2><p>The gauge was r=
+eplaced. <a href=3D"https://login.bad.example/x">https://www.mybank.com</a> a=
+nd <a href=3D"https://example.com/">a normal link</a>.</p><img src=3D"cid:pla=
+te"><img src=3D"https://tracker.example/open.gif" width=3D"1" height=3D"1"><s=
+cript>x()</script></body></html>
+
+--===============7884890943783771212==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <plate>
+MIME-Version: 1.0
+Content-Disposition: inline
+
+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
+AElFTkSuQmCC
+
+--===============7884890943783771212==--
+
+--===============1801153336782095067==--
+
+--===============5817866378320176313==
+Content-Type: text/csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="readings.csv"
+MIME-Version: 1.0
+
+aG91cixsZXZlbAoxLDIwCg==
+
+--===============5817866378320176313==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+MIME-Version: 1.0
+
+TVoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+--===============5817866378320176313==--

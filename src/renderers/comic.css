@@ -1,0 +1,6 @@
+.comic { position: relative; overflow: auto; background: var(--paper-2); padding: 8px; min-width: 0; }
+.comic-page { width: min(900px, 100%); aspect-ratio: 2 / 3; position: relative; margin: 0 auto 8px; background: var(--card); display: grid; place-content: center; }
+.comic-page img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.comic-page p { color: var(--ink-2); padding: 24px; text-align: center; }
+.comic.whole .comic-page { width: min(100%, calc((100vh - 116px) * var(--r, 0.667))); }
+.comic-no { width: 64px; text-align: right; }

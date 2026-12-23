@@ -1,0 +1,4 @@
+.docx-body { width: max-content; min-width: 100%; padding: 24px 0; color-scheme: light; color: #14181b; font-family: Calibri, Carlito, Arial, sans-serif; }
+.docx-body > section.docx { margin: 0 auto 20px; background: #fff; box-shadow: 0 1px 3px rgb(13 31 42 / 0.25); overflow: hidden; }
+.docx-body img { max-width: 100%; }
+@media (max-width: 760px) { .docx-body { padding: 0; } .docx-body > section.docx { margin-bottom: 8px; } }

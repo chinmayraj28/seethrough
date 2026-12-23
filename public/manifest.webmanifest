@@ -1,0 +1,48 @@
+{
+  "name": "Seethrough",
+  "short_name": "Seethrough",
+  "description": "See what's inside any file. Nothing is uploaded.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f1f5f4",
+  "theme_color": "#f1f5f4",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "/",
+      "accept": {
+        "application/octet-stream": [
+          ".sqlite",
+          ".db",
+          ".parquet",
+          ".psd",
+          ".stl",
+          ".step",
+          ".heic",
+          ".eml",
+          ".msg",
+          ".epub",
+          ".pcap",
+          ".dcm",
+          ".glb",
+          ".avro",
+          ".h5",
+          ".npy",
+          ".wasm",
+          ".torrent"
+        ]
+      }
+    }
+  ]
+}

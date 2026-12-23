@@ -1,0 +1,16 @@
+/* shared by the picture, sound and video views */
+.media { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.media > .tools { position: static; }
+.media > .media-body { position: relative; min-width: 0; min-height: 0; overflow: hidden; grid-row: 2; }
+.media img { -webkit-user-drag: none; user-select: none; }
+.slide { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.slide input { width: 150px; min-width: 60px; accent-color: var(--ink); }
+.slide output { font: 13px/1 var(--mono); min-width: 5ch; white-space: nowrap; }
+.pager { display: inline-flex; align-items: center; gap: 4px; }
+.pager .btn { padding: 6px 10px; }
+.pager .btn:disabled { opacity: 0.45; cursor: default; }
+.pager span { padding: 0 8px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .media > .tools { padding: 6px 10px; gap: 6px 10px; }
+  .slide input { width: 110px; }
+}

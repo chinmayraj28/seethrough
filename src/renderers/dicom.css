@@ -1,0 +1,4 @@
+.scan-side { position: absolute; left: 14px; bottom: 14px; margin: 0; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 4px; font: 12.5px/1.5 var(--mono); pointer-events: none; max-width: min(60%, 340px); }
+.media-body.window .pic { cursor: ns-resize; }
+.media-body > .grid { position: absolute; inset: 0; }
+@media (max-width: 760px) { .scan-side { bottom: 64px; max-width: calc(100% - 28px); } }

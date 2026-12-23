@@ -1,0 +1,20 @@
+// Writes glTF files with compressed shapes: a Draco cube (built by hand, stored raw) and a meshopt knot.
+import { writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { TorusKnotGeometry } from 'three';
+import { MeshoptEncoder } from 'meshoptimizer';
+const dir = dirname(fileURLToPath(import.meta.url));
+const glb = (json, bin) => { const pad = (b, c) => Buffer.concat([b, Buffer.alloc((4 - (b.length % 4)) % 4, c)]); const j = pad(Buffer.from(JSON.stringify(json)), 32), d = pad(bin, 0); const h = Buffer.alloc(20); h.write('glTF'); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + j.length + d.length, 8); h.writeUInt32LE(j.length, 12); h.write('JSON', 16); const k = Buffer.alloc(8); k.writeUInt32LE(d.length); k.write('BIN\0', 4); return Buffer.concat([h, j, k, d]); };
+const v = [], ix = [0, 2, 1, 1, 2, 3, 4, 5, 6, 5, 7, 6, 0, 1, 4, 1, 5, 4, 2, 6, 3, 3, 6, 7, 0, 4, 2, 2, 4, 6, 1, 3, 5, 3, 7, 5];
+for (let i = 0; i < 8; i++) v.push(i & 1 ? 0.5 : -0.5, i & 2 ? 0.5 : -0.5, i & 4 ? 0.5 : -0.5);
+const f = Buffer.alloc(96); v.forEach((x, i) => f.writeFloatLE(x, i * 4));
+const drc = Buffer.concat([Buffer.from('DRACO'), Buffer.from([2, 2, 1, 0, 0, 0, 12, 8, 1, ...ix, 1, 1, 0, 9, 3, 0, 0, 0]), f]);
+writeFileSync(join(dir, 'draco.glb'), glb({ asset: { version: '2.0' }, extensionsUsed: ['KHR_draco_mesh_compression'], extensionsRequired: ['KHR_draco_mesh_compression'], scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], buffers: [{ byteLength: drc.length }], bufferViews: [{ buffer: 0, byteLength: drc.length }], accessors: [{ componentType: 5126, type: 'VEC3', count: 8, min: [-0.5, -0.5, -0.5], max: [0.5, 0.5, 0.5] }, { componentType: 5123, type: 'SCALAR', count: 36 }], meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1, extensions: { KHR_draco_mesh_compression: { bufferView: 0, attributes: { POSITION: 0 } } } }] }] }, drc));
+await MeshoptEncoder.ready;
+const g = new TorusKnotGeometry(0.2, 0.06, 100, 16); const p = g.attributes.position; const idx = Uint32Array.from(g.index.array);
+const pv = Buffer.from(MeshoptEncoder.encodeGltfBuffer(new Uint8Array(p.array.buffer), p.count, 12, 'ATTRIBUTES')), pi = Buffer.from(MeshoptEncoder.encodeGltfBuffer(new Uint8Array(idx.buffer), idx.length, 4, 'TRIANGLES'));
+const at = Math.ceil(pv.length / 4) * 4; const all = Buffer.concat([pv, Buffer.alloc(at - pv.length), pi]);
+const ext = (o) => ({ extensions: { EXT_meshopt_compression: { buffer: 0, ...o } } });
+g.computeBoundingBox();
+writeFileSync(join(dir, 'meshopt.glb'), glb({ asset: { version: '2.0' }, extensionsUsed: ['EXT_meshopt_compression'], extensionsRequired: ['EXT_meshopt_compression'], scene: 0, scenes: [{ nodes: [0] }], nodes: [{ mesh: 0 }], buffers: [{ byteLength: all.length }, { byteLength: p.count * 12 + idx.length * 4, extensions: { EXT_meshopt_compression: { fallback: true } } }], bufferViews: [{ buffer: 1, byteLength: p.count * 12, byteStride: 12, target: 34962, ...ext({ byteOffset: 0, byteLength: pv.length, byteStride: 12, count: p.count, mode: 'ATTRIBUTES' }) }, { buffer: 1, byteOffset: p.count * 12, byteLength: idx.length * 4, target: 34963, ...ext({ byteOffset: at, byteLength: pi.length, byteStride: 4, count: idx.length, mode: 'TRIANGLES' }) }], accessors: [{ bufferView: 0, componentType: 5126, type: 'VEC3', count: p.count, min: g.boundingBox.min.toArray(), max: g.boundingBox.max.toArray() }, { bufferView: 1, componentType: 5125, type: 'SCALAR', count: idx.length }], meshes: [{ primitives: [{ attributes: { POSITION: 0 }, indices: 1 }] }] }, all));

@@ -1,0 +1,30 @@
+data_urea
+_chemical_name_common Urea
+_cell_length_a 5.565
+_cell_length_b 5.565
+_cell_length_c 4.684
+_cell_angle_alpha 90
+_cell_angle_beta 90
+_cell_angle_gamma 90
+_symmetry_space_group_name_H-M 'P -4 21 m'
+loop_
+_symmetry_equiv_pos_as_xyz
+x,y,z
+-x,-y,z
+y,-x,-z
+-y,x,-z
+1/2-x,1/2+y,-z
+1/2+x,1/2-y,-z
+1/2-y,1/2-x,z
+1/2+y,1/2+x,z
+loop_
+_atom_site_label
+_atom_site_type_symbol
+_atom_site_fract_x
+_atom_site_fract_y
+_atom_site_fract_z
+C1 C 0 .5 .326
+O1 O 0 .5 .5953
+N1 N .1459 .6459 .1766
+H1 H .2575 .7575 .2827
+H2 H .1441 .6441 -.0380

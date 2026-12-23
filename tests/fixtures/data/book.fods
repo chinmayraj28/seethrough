@@ -1,0 +1,1461 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" xmlns:number="urn:oasis:names:tc:opendocument:xmlns:datastyle:1.0" xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:chart="urn:oasis:names:tc:opendocument:xmlns:chart:1.0" xmlns:dr3d="urn:oasis:names:tc:opendocument:xmlns:dr3d:1.0" xmlns:math="http://www.w3.org/1998/Math/MathML" xmlns:form="urn:oasis:names:tc:opendocument:xmlns:form:1.0" xmlns:script="urn:oasis:names:tc:opendocument:xmlns:script:1.0" xmlns:ooo="http://openoffice.org/2004/office" xmlns:ooow="http://openoffice.org/2004/writer" xmlns:oooc="http://openoffice.org/2004/calc" xmlns:dom="http://www.w3.org/2001/xml-events" xmlns:xforms="http://www.w3.org/2002/xforms" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:sheet="urn:oasis:names:tc:opendocument:sh33tjs:1.0" xmlns:rpt="http://openoffice.org/2005/report" xmlns:of="urn:oasis:names:tc:opendocument:xmlns:of:1.2" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:grddl="http://www.w3.org/2003/g/data-view#" xmlns:tableooo="http://openoffice.org/2009/table" xmlns:drawooo="http://openoffice.org/2010/draw" xmlns:calcext="urn:org:documentfoundation:names:experimental:calc:xmlns:calcext:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" xmlns:field="urn:openoffice:names:experimental:ooo-ms-interop:xmlns:field:1.0" xmlns:formx="urn:openoffice:names:experimental:ooxml-odf-interop:xmlns:form:1.0" xmlns:css3t="http://www.w3.org/TR/css3-text/" office:version="1.2" xmlns:config="urn:oasis:names:tc:opendocument:xmlns:config:1.0" office:mimetype="application/vnd.oasis.opendocument.spreadsheet">
+<office:meta><meta:generator>SheetJS 0.20.3</meta:generator></office:meta>
+ <office:automatic-styles>
+  <style:style style:name="ta1" style:family="table" style:master-page-name="mp1">
+   <style:table-properties table:display="true" style:writing-mode="lr-tb"/>
+  </style:style>
+  <number:date-style style:name="N37" number:automatic-order="true">
+   <number:month number:style="long"/>
+   <number:text>/</number:text>
+   <number:day number:style="long"/>
+   <number:text>/</number:text>
+   <number:year/>
+  </number:date-style>
+<number:number-style style:name="N69"><number:text>£</number:text><number:number number:min-integer-digits="1" number:grouping="true" number:decimal-places="2"></number:number></number:number-style>
+<number:number-style style:name="N70"><number:number number:min-integer-digits="1" number:grouping="true" number:decimal-places="2"></number:number></number:number-style>
+<number:date-style style:name="N71"><number:month number:style="short" number:textual="false"/><number:text>/</number:text><number:day number:style="short"/><number:text>/</number:text><number:year/></number:date-style>
+  <style:style style:name="ce1" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N37"/>
+<style:style style:name="ce69" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N69"/>
+<style:style style:name="ce70" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N70"/>
+<style:style style:name="ce71" style:family="table-cell" style:parent-style-name="Default" style:data-style-name="N71"/>
+ </office:automatic-styles>
+  <office:body>
+    <office:spreadsheet>
+      <table:table table:name="Stock" table:style-name="ta1">
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Item</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>Price</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>Qty</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>Total</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>When</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 0</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1234.5" table:style-name="ce69"><text:p>1234.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="0"><text:p>0</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B2]*[.C2]" office:value-type="float" office:value="0" table:style-name="ce70"><text:p>0</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-01T08:00:00.000Z" table:style-name="ce71"><text:p>1/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><office:annotation office:display="true"><text:p>Check this one</text:p></office:annotation><text:p>Part 1</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1235.5" table:style-name="ce69"><text:p>1235.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1"><text:p>1</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B3]*[.C3]" office:value-type="float" office:value="1235.5" table:style-name="ce70"><text:p>1235.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-02T08:00:00.000Z" table:style-name="ce71"><text:p>1/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p><text:a xlink:href="https://example.com/">Part 2</text:a></text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1236.5" table:style-name="ce69"><text:p>1236.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="2"><text:p>2</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B4]*[.C4]" office:value-type="float" office:value="2473" table:style-name="ce70"><text:p>2473</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-03T08:00:00.000Z" table:style-name="ce71"><text:p>1/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 3</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1237.5" table:style-name="ce69"><text:p>1237.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="3"><text:p>3</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B5]*[.C5]" office:value-type="float" office:value="3712.5" table:style-name="ce70"><text:p>3712.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-04T08:00:00.000Z" table:style-name="ce71"><text:p>1/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 4</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1238.5" table:style-name="ce69"><text:p>1238.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="4"><text:p>4</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B6]*[.C6]" office:value-type="float" office:value="4954" table:style-name="ce70"><text:p>4954</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-05T08:00:00.000Z" table:style-name="ce71"><text:p>1/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1239.5" table:style-name="ce69"><text:p>1239.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="5"><text:p>5</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B7]*[.C7]" office:value-type="float" office:value="6197.5" table:style-name="ce70"><text:p>6197.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-06T08:00:00.000Z" table:style-name="ce71"><text:p>1/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 6</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1240.5" table:style-name="ce69"><text:p>1240.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="6"><text:p>6</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B8]*[.C8]" office:value-type="float" office:value="7443" table:style-name="ce70"><text:p>7443</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-07T08:00:00.000Z" table:style-name="ce71"><text:p>1/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 7</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1241.5" table:style-name="ce69"><text:p>1241.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="7"><text:p>7</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B9]*[.C9]" office:value-type="float" office:value="8690.5" table:style-name="ce70"><text:p>8690.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-08T08:00:00.000Z" table:style-name="ce71"><text:p>1/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 8</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1242.5" table:style-name="ce69"><text:p>1242.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="8"><text:p>8</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B10]*[.C10]" office:value-type="float" office:value="9940" table:style-name="ce70"><text:p>9940</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-09T08:00:00.000Z" table:style-name="ce71"><text:p>1/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 9</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1243.5" table:style-name="ce69"><text:p>1243.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="9"><text:p>9</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B11]*[.C11]" office:value-type="float" office:value="11191.5" table:style-name="ce70"><text:p>11191.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-10T08:00:00.000Z" table:style-name="ce71"><text:p>1/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 10</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1244.5" table:style-name="ce69"><text:p>1244.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="10"><text:p>10</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B12]*[.C12]" office:value-type="float" office:value="12445" table:style-name="ce70"><text:p>12445</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-11T08:00:00.000Z" table:style-name="ce71"><text:p>1/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 11</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1245.5" table:style-name="ce69"><text:p>1245.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="11"><text:p>11</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B13]*[.C13]" office:value-type="float" office:value="13700.5" table:style-name="ce70"><text:p>13700.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-12T08:00:00.000Z" table:style-name="ce71"><text:p>1/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 12</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1246.5" table:style-name="ce69"><text:p>1246.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="12"><text:p>12</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B14]*[.C14]" office:value-type="float" office:value="14958" table:style-name="ce70"><text:p>14958</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-13T08:00:00.000Z" table:style-name="ce71"><text:p>1/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 13</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1247.5" table:style-name="ce69"><text:p>1247.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="13"><text:p>13</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B15]*[.C15]" office:value-type="float" office:value="16217.5" table:style-name="ce70"><text:p>16217.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-14T08:00:00.000Z" table:style-name="ce71"><text:p>1/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 14</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1248.5" table:style-name="ce69"><text:p>1248.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="14"><text:p>14</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B16]*[.C16]" office:value-type="float" office:value="17479" table:style-name="ce70"><text:p>17479</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-15T08:00:00.000Z" table:style-name="ce71"><text:p>1/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 15</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1249.5" table:style-name="ce69"><text:p>1249.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="15"><text:p>15</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B17]*[.C17]" office:value-type="float" office:value="18742.5" table:style-name="ce70"><text:p>18742.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-16T08:00:00.000Z" table:style-name="ce71"><text:p>1/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 16</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1250.5" table:style-name="ce69"><text:p>1250.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="16"><text:p>16</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B18]*[.C18]" office:value-type="float" office:value="20008" table:style-name="ce70"><text:p>20008</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-17T08:00:00.000Z" table:style-name="ce71"><text:p>1/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 17</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1251.5" table:style-name="ce69"><text:p>1251.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="17"><text:p>17</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B19]*[.C19]" office:value-type="float" office:value="21275.5" table:style-name="ce70"><text:p>21275.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-18T08:00:00.000Z" table:style-name="ce71"><text:p>1/18/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 18</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1252.5" table:style-name="ce69"><text:p>1252.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="18"><text:p>18</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B20]*[.C20]" office:value-type="float" office:value="22545" table:style-name="ce70"><text:p>22545</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-19T08:00:00.000Z" table:style-name="ce71"><text:p>1/19/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 19</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1253.5" table:style-name="ce69"><text:p>1253.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="19"><text:p>19</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B21]*[.C21]" office:value-type="float" office:value="23816.5" table:style-name="ce70"><text:p>23816.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-20T08:00:00.000Z" table:style-name="ce71"><text:p>1/20/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 20</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1254.5" table:style-name="ce69"><text:p>1254.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="20"><text:p>20</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B22]*[.C22]" office:value-type="float" office:value="25090" table:style-name="ce70"><text:p>25090</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-21T08:00:00.000Z" table:style-name="ce71"><text:p>1/21/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 21</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1255.5" table:style-name="ce69"><text:p>1255.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="21"><text:p>21</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B23]*[.C23]" office:value-type="float" office:value="26365.5" table:style-name="ce70"><text:p>26365.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-22T08:00:00.000Z" table:style-name="ce71"><text:p>1/22/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 22</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1256.5" table:style-name="ce69"><text:p>1256.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="22"><text:p>22</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B24]*[.C24]" office:value-type="float" office:value="27643" table:style-name="ce70"><text:p>27643</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-23T08:00:00.000Z" table:style-name="ce71"><text:p>1/23/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 23</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1257.5" table:style-name="ce69"><text:p>1257.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="23"><text:p>23</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B25]*[.C25]" office:value-type="float" office:value="28922.5" table:style-name="ce70"><text:p>28922.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-24T08:00:00.000Z" table:style-name="ce71"><text:p>1/24/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 24</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1258.5" table:style-name="ce69"><text:p>1258.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="24"><text:p>24</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B26]*[.C26]" office:value-type="float" office:value="30204" table:style-name="ce70"><text:p>30204</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-25T08:00:00.000Z" table:style-name="ce71"><text:p>1/25/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 25</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1259.5" table:style-name="ce69"><text:p>1259.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="25"><text:p>25</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B27]*[.C27]" office:value-type="float" office:value="31487.5" table:style-name="ce70"><text:p>31487.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-26T08:00:00.000Z" table:style-name="ce71"><text:p>1/26/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 26</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1260.5" table:style-name="ce69"><text:p>1260.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="26"><text:p>26</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B28]*[.C28]" office:value-type="float" office:value="32773" table:style-name="ce70"><text:p>32773</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-27T08:00:00.000Z" table:style-name="ce71"><text:p>1/27/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 27</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1261.5" table:style-name="ce69"><text:p>1261.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="27"><text:p>27</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B29]*[.C29]" office:value-type="float" office:value="34060.5" table:style-name="ce70"><text:p>34060.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-28T08:00:00.000Z" table:style-name="ce71"><text:p>1/28/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 28</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1262.5" table:style-name="ce69"><text:p>1262.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="28"><text:p>28</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B30]*[.C30]" office:value-type="float" office:value="35350" table:style-name="ce70"><text:p>35350</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-29T08:00:00.000Z" table:style-name="ce71"><text:p>1/29/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 29</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1263.5" table:style-name="ce69"><text:p>1263.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="29"><text:p>29</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B31]*[.C31]" office:value-type="float" office:value="36641.5" table:style-name="ce70"><text:p>36641.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-30T08:00:00.000Z" table:style-name="ce71"><text:p>1/30/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 30</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1264.5" table:style-name="ce69"><text:p>1264.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="30"><text:p>30</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B32]*[.C32]" office:value-type="float" office:value="37935" table:style-name="ce70"><text:p>37935</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-01-31T08:00:00.000Z" table:style-name="ce71"><text:p>1/31/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 31</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1265.5" table:style-name="ce69"><text:p>1265.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="31"><text:p>31</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B33]*[.C33]" office:value-type="float" office:value="39230.5" table:style-name="ce70"><text:p>39230.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-01T08:00:00.000Z" table:style-name="ce71"><text:p>2/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 32</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1266.5" table:style-name="ce69"><text:p>1266.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="32"><text:p>32</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B34]*[.C34]" office:value-type="float" office:value="40528" table:style-name="ce70"><text:p>40528</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-02T08:00:00.000Z" table:style-name="ce71"><text:p>2/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 33</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1267.5" table:style-name="ce69"><text:p>1267.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="33"><text:p>33</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B35]*[.C35]" office:value-type="float" office:value="41827.5" table:style-name="ce70"><text:p>41827.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-03T08:00:00.000Z" table:style-name="ce71"><text:p>2/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 34</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1268.5" table:style-name="ce69"><text:p>1268.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="34"><text:p>34</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B36]*[.C36]" office:value-type="float" office:value="43129" table:style-name="ce70"><text:p>43129</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-04T08:00:00.000Z" table:style-name="ce71"><text:p>2/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 35</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1269.5" table:style-name="ce69"><text:p>1269.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="35"><text:p>35</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B37]*[.C37]" office:value-type="float" office:value="44432.5" table:style-name="ce70"><text:p>44432.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-05T08:00:00.000Z" table:style-name="ce71"><text:p>2/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 36</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1270.5" table:style-name="ce69"><text:p>1270.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="36"><text:p>36</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B38]*[.C38]" office:value-type="float" office:value="45738" table:style-name="ce70"><text:p>45738</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-06T08:00:00.000Z" table:style-name="ce71"><text:p>2/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 37</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1271.5" table:style-name="ce69"><text:p>1271.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="37"><text:p>37</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B39]*[.C39]" office:value-type="float" office:value="47045.5" table:style-name="ce70"><text:p>47045.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-07T08:00:00.000Z" table:style-name="ce71"><text:p>2/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 38</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1272.5" table:style-name="ce69"><text:p>1272.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="38"><text:p>38</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B40]*[.C40]" office:value-type="float" office:value="48355" table:style-name="ce70"><text:p>48355</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-08T08:00:00.000Z" table:style-name="ce71"><text:p>2/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 39</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1273.5" table:style-name="ce69"><text:p>1273.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="39"><text:p>39</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B41]*[.C41]" office:value-type="float" office:value="49666.5" table:style-name="ce70"><text:p>49666.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-09T08:00:00.000Z" table:style-name="ce71"><text:p>2/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 40</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1274.5" table:style-name="ce69"><text:p>1274.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="40"><text:p>40</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B42]*[.C42]" office:value-type="float" office:value="50980" table:style-name="ce70"><text:p>50980</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-10T08:00:00.000Z" table:style-name="ce71"><text:p>2/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 41</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1275.5" table:style-name="ce69"><text:p>1275.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="41"><text:p>41</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B43]*[.C43]" office:value-type="float" office:value="52295.5" table:style-name="ce70"><text:p>52295.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-11T08:00:00.000Z" table:style-name="ce71"><text:p>2/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 42</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1276.5" table:style-name="ce69"><text:p>1276.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="42"><text:p>42</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B44]*[.C44]" office:value-type="float" office:value="53613" table:style-name="ce70"><text:p>53613</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-12T08:00:00.000Z" table:style-name="ce71"><text:p>2/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 43</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1277.5" table:style-name="ce69"><text:p>1277.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="43"><text:p>43</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B45]*[.C45]" office:value-type="float" office:value="54932.5" table:style-name="ce70"><text:p>54932.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-13T08:00:00.000Z" table:style-name="ce71"><text:p>2/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 44</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1278.5" table:style-name="ce69"><text:p>1278.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="44"><text:p>44</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B46]*[.C46]" office:value-type="float" office:value="56254" table:style-name="ce70"><text:p>56254</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-14T08:00:00.000Z" table:style-name="ce71"><text:p>2/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 45</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1279.5" table:style-name="ce69"><text:p>1279.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="45"><text:p>45</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B47]*[.C47]" office:value-type="float" office:value="57577.5" table:style-name="ce70"><text:p>57577.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-15T08:00:00.000Z" table:style-name="ce71"><text:p>2/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 46</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1280.5" table:style-name="ce69"><text:p>1280.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="46"><text:p>46</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B48]*[.C48]" office:value-type="float" office:value="58903" table:style-name="ce70"><text:p>58903</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-16T08:00:00.000Z" table:style-name="ce71"><text:p>2/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 47</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1281.5" table:style-name="ce69"><text:p>1281.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="47"><text:p>47</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B49]*[.C49]" office:value-type="float" office:value="60230.5" table:style-name="ce70"><text:p>60230.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-17T08:00:00.000Z" table:style-name="ce71"><text:p>2/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 48</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1282.5" table:style-name="ce69"><text:p>1282.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="48"><text:p>48</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B50]*[.C50]" office:value-type="float" office:value="61560" table:style-name="ce70"><text:p>61560</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-18T08:00:00.000Z" table:style-name="ce71"><text:p>2/18/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 49</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1283.5" table:style-name="ce69"><text:p>1283.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="49"><text:p>49</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B51]*[.C51]" office:value-type="float" office:value="62891.5" table:style-name="ce70"><text:p>62891.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-19T08:00:00.000Z" table:style-name="ce71"><text:p>2/19/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 50</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1284.5" table:style-name="ce69"><text:p>1284.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="50"><text:p>50</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B52]*[.C52]" office:value-type="float" office:value="64225" table:style-name="ce70"><text:p>64225</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-20T08:00:00.000Z" table:style-name="ce71"><text:p>2/20/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 51</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1285.5" table:style-name="ce69"><text:p>1285.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="51"><text:p>51</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B53]*[.C53]" office:value-type="float" office:value="65560.5" table:style-name="ce70"><text:p>65560.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-21T08:00:00.000Z" table:style-name="ce71"><text:p>2/21/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 52</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1286.5" table:style-name="ce69"><text:p>1286.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="52"><text:p>52</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B54]*[.C54]" office:value-type="float" office:value="66898" table:style-name="ce70"><text:p>66898</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-22T08:00:00.000Z" table:style-name="ce71"><text:p>2/22/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 53</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1287.5" table:style-name="ce69"><text:p>1287.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="53"><text:p>53</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B55]*[.C55]" office:value-type="float" office:value="68237.5" table:style-name="ce70"><text:p>68237.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-23T08:00:00.000Z" table:style-name="ce71"><text:p>2/23/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 54</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1288.5" table:style-name="ce69"><text:p>1288.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="54"><text:p>54</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B56]*[.C56]" office:value-type="float" office:value="69579" table:style-name="ce70"><text:p>69579</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-24T08:00:00.000Z" table:style-name="ce71"><text:p>2/24/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 55</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1289.5" table:style-name="ce69"><text:p>1289.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="55"><text:p>55</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B57]*[.C57]" office:value-type="float" office:value="70922.5" table:style-name="ce70"><text:p>70922.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-25T08:00:00.000Z" table:style-name="ce71"><text:p>2/25/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 56</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1290.5" table:style-name="ce69"><text:p>1290.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="56"><text:p>56</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B58]*[.C58]" office:value-type="float" office:value="72268" table:style-name="ce70"><text:p>72268</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-26T08:00:00.000Z" table:style-name="ce71"><text:p>2/26/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 57</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1291.5" table:style-name="ce69"><text:p>1291.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="57"><text:p>57</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B59]*[.C59]" office:value-type="float" office:value="73615.5" table:style-name="ce70"><text:p>73615.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-27T08:00:00.000Z" table:style-name="ce71"><text:p>2/27/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 58</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1292.5" table:style-name="ce69"><text:p>1292.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="58"><text:p>58</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B60]*[.C60]" office:value-type="float" office:value="74965" table:style-name="ce70"><text:p>74965</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-28T08:00:00.000Z" table:style-name="ce71"><text:p>2/28/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 59</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1293.5" table:style-name="ce69"><text:p>1293.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="59"><text:p>59</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B61]*[.C61]" office:value-type="float" office:value="76316.5" table:style-name="ce70"><text:p>76316.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-02-29T08:00:00.000Z" table:style-name="ce71"><text:p>2/29/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 60</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1294.5" table:style-name="ce69"><text:p>1294.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="60"><text:p>60</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B62]*[.C62]" office:value-type="float" office:value="77670" table:style-name="ce70"><text:p>77670</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-01T08:00:00.000Z" table:style-name="ce71"><text:p>3/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 61</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1295.5" table:style-name="ce69"><text:p>1295.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="61"><text:p>61</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B63]*[.C63]" office:value-type="float" office:value="79025.5" table:style-name="ce70"><text:p>79025.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-02T08:00:00.000Z" table:style-name="ce71"><text:p>3/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 62</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1296.5" table:style-name="ce69"><text:p>1296.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="62"><text:p>62</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B64]*[.C64]" office:value-type="float" office:value="80383" table:style-name="ce70"><text:p>80383</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-03T08:00:00.000Z" table:style-name="ce71"><text:p>3/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 63</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1297.5" table:style-name="ce69"><text:p>1297.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="63"><text:p>63</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B65]*[.C65]" office:value-type="float" office:value="81742.5" table:style-name="ce70"><text:p>81742.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-04T08:00:00.000Z" table:style-name="ce71"><text:p>3/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 64</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1298.5" table:style-name="ce69"><text:p>1298.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="64"><text:p>64</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B66]*[.C66]" office:value-type="float" office:value="83104" table:style-name="ce70"><text:p>83104</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-05T08:00:00.000Z" table:style-name="ce71"><text:p>3/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 65</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1299.5" table:style-name="ce69"><text:p>1299.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="65"><text:p>65</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B67]*[.C67]" office:value-type="float" office:value="84467.5" table:style-name="ce70"><text:p>84467.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-06T08:00:00.000Z" table:style-name="ce71"><text:p>3/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 66</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1300.5" table:style-name="ce69"><text:p>1300.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="66"><text:p>66</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B68]*[.C68]" office:value-type="float" office:value="85833" table:style-name="ce70"><text:p>85833</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-07T08:00:00.000Z" table:style-name="ce71"><text:p>3/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 67</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1301.5" table:style-name="ce69"><text:p>1301.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="67"><text:p>67</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B69]*[.C69]" office:value-type="float" office:value="87200.5" table:style-name="ce70"><text:p>87200.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-08T08:00:00.000Z" table:style-name="ce71"><text:p>3/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 68</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1302.5" table:style-name="ce69"><text:p>1302.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="68"><text:p>68</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B70]*[.C70]" office:value-type="float" office:value="88570" table:style-name="ce70"><text:p>88570</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-09T08:00:00.000Z" table:style-name="ce71"><text:p>3/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 69</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1303.5" table:style-name="ce69"><text:p>1303.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="69"><text:p>69</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B71]*[.C71]" office:value-type="float" office:value="89941.5" table:style-name="ce70"><text:p>89941.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-10T08:00:00.000Z" table:style-name="ce71"><text:p>3/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 70</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1304.5" table:style-name="ce69"><text:p>1304.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="70"><text:p>70</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B72]*[.C72]" office:value-type="float" office:value="91315" table:style-name="ce70"><text:p>91315</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-11T08:00:00.000Z" table:style-name="ce71"><text:p>3/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 71</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1305.5" table:style-name="ce69"><text:p>1305.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="71"><text:p>71</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B73]*[.C73]" office:value-type="float" office:value="92690.5" table:style-name="ce70"><text:p>92690.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-12T08:00:00.000Z" table:style-name="ce71"><text:p>3/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 72</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1306.5" table:style-name="ce69"><text:p>1306.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="72"><text:p>72</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B74]*[.C74]" office:value-type="float" office:value="94068" table:style-name="ce70"><text:p>94068</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-13T08:00:00.000Z" table:style-name="ce71"><text:p>3/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 73</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1307.5" table:style-name="ce69"><text:p>1307.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="73"><text:p>73</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B75]*[.C75]" office:value-type="float" office:value="95447.5" table:style-name="ce70"><text:p>95447.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-14T08:00:00.000Z" table:style-name="ce71"><text:p>3/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 74</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1308.5" table:style-name="ce69"><text:p>1308.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="74"><text:p>74</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B76]*[.C76]" office:value-type="float" office:value="96829" table:style-name="ce70"><text:p>96829</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-15T08:00:00.000Z" table:style-name="ce71"><text:p>3/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 75</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1309.5" table:style-name="ce69"><text:p>1309.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="75"><text:p>75</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B77]*[.C77]" office:value-type="float" office:value="98212.5" table:style-name="ce70"><text:p>98212.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-16T08:00:00.000Z" table:style-name="ce71"><text:p>3/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 76</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1310.5" table:style-name="ce69"><text:p>1310.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="76"><text:p>76</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B78]*[.C78]" office:value-type="float" office:value="99598" table:style-name="ce70"><text:p>99598</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-17T08:00:00.000Z" table:style-name="ce71"><text:p>3/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 77</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1311.5" table:style-name="ce69"><text:p>1311.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="77"><text:p>77</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B79]*[.C79]" office:value-type="float" office:value="100985.5" table:style-name="ce70"><text:p>100985.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-18T08:00:00.000Z" table:style-name="ce71"><text:p>3/18/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 78</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1312.5" table:style-name="ce69"><text:p>1312.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="78"><text:p>78</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B80]*[.C80]" office:value-type="float" office:value="102375" table:style-name="ce70"><text:p>102375</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-19T08:00:00.000Z" table:style-name="ce71"><text:p>3/19/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 79</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1313.5" table:style-name="ce69"><text:p>1313.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="79"><text:p>79</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B81]*[.C81]" office:value-type="float" office:value="103766.5" table:style-name="ce70"><text:p>103766.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-20T08:00:00.000Z" table:style-name="ce71"><text:p>3/20/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 80</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1314.5" table:style-name="ce69"><text:p>1314.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="80"><text:p>80</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B82]*[.C82]" office:value-type="float" office:value="105160" table:style-name="ce70"><text:p>105160</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-21T08:00:00.000Z" table:style-name="ce71"><text:p>3/21/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 81</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1315.5" table:style-name="ce69"><text:p>1315.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="81"><text:p>81</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B83]*[.C83]" office:value-type="float" office:value="106555.5" table:style-name="ce70"><text:p>106555.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-22T08:00:00.000Z" table:style-name="ce71"><text:p>3/22/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 82</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1316.5" table:style-name="ce69"><text:p>1316.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="82"><text:p>82</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B84]*[.C84]" office:value-type="float" office:value="107953" table:style-name="ce70"><text:p>107953</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-23T08:00:00.000Z" table:style-name="ce71"><text:p>3/23/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 83</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1317.5" table:style-name="ce69"><text:p>1317.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="83"><text:p>83</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B85]*[.C85]" office:value-type="float" office:value="109352.5" table:style-name="ce70"><text:p>109352.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-24T08:00:00.000Z" table:style-name="ce71"><text:p>3/24/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 84</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1318.5" table:style-name="ce69"><text:p>1318.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="84"><text:p>84</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B86]*[.C86]" office:value-type="float" office:value="110754" table:style-name="ce70"><text:p>110754</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-25T08:00:00.000Z" table:style-name="ce71"><text:p>3/25/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 85</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1319.5" table:style-name="ce69"><text:p>1319.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="85"><text:p>85</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B87]*[.C87]" office:value-type="float" office:value="112157.5" table:style-name="ce70"><text:p>112157.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-26T08:00:00.000Z" table:style-name="ce71"><text:p>3/26/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 86</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1320.5" table:style-name="ce69"><text:p>1320.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="86"><text:p>86</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B88]*[.C88]" office:value-type="float" office:value="113563" table:style-name="ce70"><text:p>113563</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-27T08:00:00.000Z" table:style-name="ce71"><text:p>3/27/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 87</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1321.5" table:style-name="ce69"><text:p>1321.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="87"><text:p>87</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B89]*[.C89]" office:value-type="float" office:value="114970.5" table:style-name="ce70"><text:p>114970.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-28T08:00:00.000Z" table:style-name="ce71"><text:p>3/28/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 88</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1322.5" table:style-name="ce69"><text:p>1322.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="88"><text:p>88</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B90]*[.C90]" office:value-type="float" office:value="116380" table:style-name="ce70"><text:p>116380</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-29T08:00:00.000Z" table:style-name="ce71"><text:p>3/29/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 89</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1323.5" table:style-name="ce69"><text:p>1323.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="89"><text:p>89</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B91]*[.C91]" office:value-type="float" office:value="117791.5" table:style-name="ce70"><text:p>117791.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-30T08:00:00.000Z" table:style-name="ce71"><text:p>3/30/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 90</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1324.5" table:style-name="ce69"><text:p>1324.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="90"><text:p>90</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B92]*[.C92]" office:value-type="float" office:value="119205" table:style-name="ce70"><text:p>119205</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-03-31T08:00:00.000Z" table:style-name="ce71"><text:p>3/31/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 91</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1325.5" table:style-name="ce69"><text:p>1325.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="91"><text:p>91</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B93]*[.C93]" office:value-type="float" office:value="120620.5" table:style-name="ce70"><text:p>120620.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-01T08:00:00.000Z" table:style-name="ce71"><text:p>4/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 92</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1326.5" table:style-name="ce69"><text:p>1326.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="92"><text:p>92</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B94]*[.C94]" office:value-type="float" office:value="122038" table:style-name="ce70"><text:p>122038</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-02T08:00:00.000Z" table:style-name="ce71"><text:p>4/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 93</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1327.5" table:style-name="ce69"><text:p>1327.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="93"><text:p>93</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B95]*[.C95]" office:value-type="float" office:value="123457.5" table:style-name="ce70"><text:p>123457.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-03T08:00:00.000Z" table:style-name="ce71"><text:p>4/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 94</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1328.5" table:style-name="ce69"><text:p>1328.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="94"><text:p>94</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B96]*[.C96]" office:value-type="float" office:value="124879" table:style-name="ce70"><text:p>124879</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-04T08:00:00.000Z" table:style-name="ce71"><text:p>4/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 95</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1329.5" table:style-name="ce69"><text:p>1329.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="95"><text:p>95</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B97]*[.C97]" office:value-type="float" office:value="126302.5" table:style-name="ce70"><text:p>126302.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-05T08:00:00.000Z" table:style-name="ce71"><text:p>4/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 96</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1330.5" table:style-name="ce69"><text:p>1330.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="96"><text:p>96</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B98]*[.C98]" office:value-type="float" office:value="127728" table:style-name="ce70"><text:p>127728</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-06T08:00:00.000Z" table:style-name="ce71"><text:p>4/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 97</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1331.5" table:style-name="ce69"><text:p>1331.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="97"><text:p>97</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B99]*[.C99]" office:value-type="float" office:value="129155.5" table:style-name="ce70"><text:p>129155.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-07T08:00:00.000Z" table:style-name="ce71"><text:p>4/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 98</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1332.5" table:style-name="ce69"><text:p>1332.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="98"><text:p>98</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B100]*[.C100]" office:value-type="float" office:value="130585" table:style-name="ce70"><text:p>130585</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-08T08:00:00.000Z" table:style-name="ce71"><text:p>4/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 99</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1333.5" table:style-name="ce69"><text:p>1333.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="99"><text:p>99</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B101]*[.C101]" office:value-type="float" office:value="132016.5" table:style-name="ce70"><text:p>132016.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-09T08:00:00.000Z" table:style-name="ce71"><text:p>4/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 100</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1334.5" table:style-name="ce69"><text:p>1334.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="100"><text:p>100</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B102]*[.C102]" office:value-type="float" office:value="133450" table:style-name="ce70"><text:p>133450</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-10T08:00:00.000Z" table:style-name="ce71"><text:p>4/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 101</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1335.5" table:style-name="ce69"><text:p>1335.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="101"><text:p>101</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B103]*[.C103]" office:value-type="float" office:value="134885.5" table:style-name="ce70"><text:p>134885.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-11T08:00:00.000Z" table:style-name="ce71"><text:p>4/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 102</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1336.5" table:style-name="ce69"><text:p>1336.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="102"><text:p>102</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B104]*[.C104]" office:value-type="float" office:value="136323" table:style-name="ce70"><text:p>136323</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-12T08:00:00.000Z" table:style-name="ce71"><text:p>4/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 103</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1337.5" table:style-name="ce69"><text:p>1337.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="103"><text:p>103</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B105]*[.C105]" office:value-type="float" office:value="137762.5" table:style-name="ce70"><text:p>137762.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-13T08:00:00.000Z" table:style-name="ce71"><text:p>4/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 104</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1338.5" table:style-name="ce69"><text:p>1338.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="104"><text:p>104</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B106]*[.C106]" office:value-type="float" office:value="139204" table:style-name="ce70"><text:p>139204</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-14T08:00:00.000Z" table:style-name="ce71"><text:p>4/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 105</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1339.5" table:style-name="ce69"><text:p>1339.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="105"><text:p>105</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B107]*[.C107]" office:value-type="float" office:value="140647.5" table:style-name="ce70"><text:p>140647.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-15T08:00:00.000Z" table:style-name="ce71"><text:p>4/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 106</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1340.5" table:style-name="ce69"><text:p>1340.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="106"><text:p>106</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B108]*[.C108]" office:value-type="float" office:value="142093" table:style-name="ce70"><text:p>142093</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-16T08:00:00.000Z" table:style-name="ce71"><text:p>4/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 107</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1341.5" table:style-name="ce69"><text:p>1341.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="107"><text:p>107</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B109]*[.C109]" office:value-type="float" office:value="143540.5" table:style-name="ce70"><text:p>143540.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-17T08:00:00.000Z" table:style-name="ce71"><text:p>4/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 108</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1342.5" table:style-name="ce69"><text:p>1342.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="108"><text:p>108</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B110]*[.C110]" office:value-type="float" office:value="144990" table:style-name="ce70"><text:p>144990</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-18T08:00:00.000Z" table:style-name="ce71"><text:p>4/18/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 109</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1343.5" table:style-name="ce69"><text:p>1343.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="109"><text:p>109</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B111]*[.C111]" office:value-type="float" office:value="146441.5" table:style-name="ce70"><text:p>146441.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-19T08:00:00.000Z" table:style-name="ce71"><text:p>4/19/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 110</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1344.5" table:style-name="ce69"><text:p>1344.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="110"><text:p>110</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B112]*[.C112]" office:value-type="float" office:value="147895" table:style-name="ce70"><text:p>147895</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-20T08:00:00.000Z" table:style-name="ce71"><text:p>4/20/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 111</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1345.5" table:style-name="ce69"><text:p>1345.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="111"><text:p>111</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B113]*[.C113]" office:value-type="float" office:value="149350.5" table:style-name="ce70"><text:p>149350.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-21T08:00:00.000Z" table:style-name="ce71"><text:p>4/21/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 112</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1346.5" table:style-name="ce69"><text:p>1346.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="112"><text:p>112</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B114]*[.C114]" office:value-type="float" office:value="150808" table:style-name="ce70"><text:p>150808</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-22T08:00:00.000Z" table:style-name="ce71"><text:p>4/22/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 113</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1347.5" table:style-name="ce69"><text:p>1347.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="113"><text:p>113</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B115]*[.C115]" office:value-type="float" office:value="152267.5" table:style-name="ce70"><text:p>152267.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-23T08:00:00.000Z" table:style-name="ce71"><text:p>4/23/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 114</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1348.5" table:style-name="ce69"><text:p>1348.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="114"><text:p>114</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B116]*[.C116]" office:value-type="float" office:value="153729" table:style-name="ce70"><text:p>153729</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-24T08:00:00.000Z" table:style-name="ce71"><text:p>4/24/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 115</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1349.5" table:style-name="ce69"><text:p>1349.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="115"><text:p>115</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B117]*[.C117]" office:value-type="float" office:value="155192.5" table:style-name="ce70"><text:p>155192.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-25T08:00:00.000Z" table:style-name="ce71"><text:p>4/25/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 116</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1350.5" table:style-name="ce69"><text:p>1350.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="116"><text:p>116</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B118]*[.C118]" office:value-type="float" office:value="156658" table:style-name="ce70"><text:p>156658</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-26T08:00:00.000Z" table:style-name="ce71"><text:p>4/26/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 117</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1351.5" table:style-name="ce69"><text:p>1351.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="117"><text:p>117</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B119]*[.C119]" office:value-type="float" office:value="158125.5" table:style-name="ce70"><text:p>158125.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-27T08:00:00.000Z" table:style-name="ce71"><text:p>4/27/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 118</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1352.5" table:style-name="ce69"><text:p>1352.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="118"><text:p>118</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B120]*[.C120]" office:value-type="float" office:value="159595" table:style-name="ce70"><text:p>159595</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-28T08:00:00.000Z" table:style-name="ce71"><text:p>4/28/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 119</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1353.5" table:style-name="ce69"><text:p>1353.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="119"><text:p>119</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B121]*[.C121]" office:value-type="float" office:value="161066.5" table:style-name="ce70"><text:p>161066.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-29T08:00:00.000Z" table:style-name="ce71"><text:p>4/29/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 120</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1354.5" table:style-name="ce69"><text:p>1354.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="120"><text:p>120</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B122]*[.C122]" office:value-type="float" office:value="162540" table:style-name="ce70"><text:p>162540</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-04-30T08:00:00.000Z" table:style-name="ce71"><text:p>4/30/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 121</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1355.5" table:style-name="ce69"><text:p>1355.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="121"><text:p>121</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B123]*[.C123]" office:value-type="float" office:value="164015.5" table:style-name="ce70"><text:p>164015.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-01T08:00:00.000Z" table:style-name="ce71"><text:p>5/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 122</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1356.5" table:style-name="ce69"><text:p>1356.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="122"><text:p>122</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B124]*[.C124]" office:value-type="float" office:value="165493" table:style-name="ce70"><text:p>165493</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-02T08:00:00.000Z" table:style-name="ce71"><text:p>5/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 123</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1357.5" table:style-name="ce69"><text:p>1357.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="123"><text:p>123</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B125]*[.C125]" office:value-type="float" office:value="166972.5" table:style-name="ce70"><text:p>166972.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-03T08:00:00.000Z" table:style-name="ce71"><text:p>5/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 124</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1358.5" table:style-name="ce69"><text:p>1358.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="124"><text:p>124</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B126]*[.C126]" office:value-type="float" office:value="168454" table:style-name="ce70"><text:p>168454</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-04T08:00:00.000Z" table:style-name="ce71"><text:p>5/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 125</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1359.5" table:style-name="ce69"><text:p>1359.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="125"><text:p>125</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B127]*[.C127]" office:value-type="float" office:value="169937.5" table:style-name="ce70"><text:p>169937.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-05T08:00:00.000Z" table:style-name="ce71"><text:p>5/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 126</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1360.5" table:style-name="ce69"><text:p>1360.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="126"><text:p>126</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B128]*[.C128]" office:value-type="float" office:value="171423" table:style-name="ce70"><text:p>171423</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-06T08:00:00.000Z" table:style-name="ce71"><text:p>5/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 127</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1361.5" table:style-name="ce69"><text:p>1361.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="127"><text:p>127</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B129]*[.C129]" office:value-type="float" office:value="172910.5" table:style-name="ce70"><text:p>172910.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-07T08:00:00.000Z" table:style-name="ce71"><text:p>5/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 128</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1362.5" table:style-name="ce69"><text:p>1362.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="128"><text:p>128</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B130]*[.C130]" office:value-type="float" office:value="174400" table:style-name="ce70"><text:p>174400</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-08T08:00:00.000Z" table:style-name="ce71"><text:p>5/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 129</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1363.5" table:style-name="ce69"><text:p>1363.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="129"><text:p>129</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B131]*[.C131]" office:value-type="float" office:value="175891.5" table:style-name="ce70"><text:p>175891.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-09T08:00:00.000Z" table:style-name="ce71"><text:p>5/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 130</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1364.5" table:style-name="ce69"><text:p>1364.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="130"><text:p>130</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B132]*[.C132]" office:value-type="float" office:value="177385" table:style-name="ce70"><text:p>177385</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-10T08:00:00.000Z" table:style-name="ce71"><text:p>5/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 131</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1365.5" table:style-name="ce69"><text:p>1365.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="131"><text:p>131</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B133]*[.C133]" office:value-type="float" office:value="178880.5" table:style-name="ce70"><text:p>178880.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-11T08:00:00.000Z" table:style-name="ce71"><text:p>5/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 132</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1366.5" table:style-name="ce69"><text:p>1366.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="132"><text:p>132</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B134]*[.C134]" office:value-type="float" office:value="180378" table:style-name="ce70"><text:p>180378</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-12T08:00:00.000Z" table:style-name="ce71"><text:p>5/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 133</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1367.5" table:style-name="ce69"><text:p>1367.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="133"><text:p>133</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B135]*[.C135]" office:value-type="float" office:value="181877.5" table:style-name="ce70"><text:p>181877.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-13T08:00:00.000Z" table:style-name="ce71"><text:p>5/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 134</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1368.5" table:style-name="ce69"><text:p>1368.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="134"><text:p>134</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B136]*[.C136]" office:value-type="float" office:value="183379" table:style-name="ce70"><text:p>183379</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-14T08:00:00.000Z" table:style-name="ce71"><text:p>5/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 135</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1369.5" table:style-name="ce69"><text:p>1369.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="135"><text:p>135</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B137]*[.C137]" office:value-type="float" office:value="184882.5" table:style-name="ce70"><text:p>184882.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-15T08:00:00.000Z" table:style-name="ce71"><text:p>5/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 136</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1370.5" table:style-name="ce69"><text:p>1370.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="136"><text:p>136</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B138]*[.C138]" office:value-type="float" office:value="186388" table:style-name="ce70"><text:p>186388</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-16T08:00:00.000Z" table:style-name="ce71"><text:p>5/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 137</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1371.5" table:style-name="ce69"><text:p>1371.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="137"><text:p>137</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B139]*[.C139]" office:value-type="float" office:value="187895.5" table:style-name="ce70"><text:p>187895.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-17T08:00:00.000Z" table:style-name="ce71"><text:p>5/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 138</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1372.5" table:style-name="ce69"><text:p>1372.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="138"><text:p>138</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B140]*[.C140]" office:value-type="float" office:value="189405" table:style-name="ce70"><text:p>189405</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-18T08:00:00.000Z" table:style-name="ce71"><text:p>5/18/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 139</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1373.5" table:style-name="ce69"><text:p>1373.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="139"><text:p>139</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B141]*[.C141]" office:value-type="float" office:value="190916.5" table:style-name="ce70"><text:p>190916.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-19T08:00:00.000Z" table:style-name="ce71"><text:p>5/19/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 140</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1374.5" table:style-name="ce69"><text:p>1374.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="140"><text:p>140</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B142]*[.C142]" office:value-type="float" office:value="192430" table:style-name="ce70"><text:p>192430</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-20T08:00:00.000Z" table:style-name="ce71"><text:p>5/20/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 141</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1375.5" table:style-name="ce69"><text:p>1375.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="141"><text:p>141</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B143]*[.C143]" office:value-type="float" office:value="193945.5" table:style-name="ce70"><text:p>193945.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-21T08:00:00.000Z" table:style-name="ce71"><text:p>5/21/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 142</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1376.5" table:style-name="ce69"><text:p>1376.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="142"><text:p>142</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B144]*[.C144]" office:value-type="float" office:value="195463" table:style-name="ce70"><text:p>195463</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-22T08:00:00.000Z" table:style-name="ce71"><text:p>5/22/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 143</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1377.5" table:style-name="ce69"><text:p>1377.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="143"><text:p>143</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B145]*[.C145]" office:value-type="float" office:value="196982.5" table:style-name="ce70"><text:p>196982.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-23T08:00:00.000Z" table:style-name="ce71"><text:p>5/23/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 144</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1378.5" table:style-name="ce69"><text:p>1378.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="144"><text:p>144</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B146]*[.C146]" office:value-type="float" office:value="198504" table:style-name="ce70"><text:p>198504</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-24T08:00:00.000Z" table:style-name="ce71"><text:p>5/24/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 145</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1379.5" table:style-name="ce69"><text:p>1379.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="145"><text:p>145</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B147]*[.C147]" office:value-type="float" office:value="200027.5" table:style-name="ce70"><text:p>200027.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-25T08:00:00.000Z" table:style-name="ce71"><text:p>5/25/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 146</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1380.5" table:style-name="ce69"><text:p>1380.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="146"><text:p>146</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B148]*[.C148]" office:value-type="float" office:value="201553" table:style-name="ce70"><text:p>201553</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-26T08:00:00.000Z" table:style-name="ce71"><text:p>5/26/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 147</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1381.5" table:style-name="ce69"><text:p>1381.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="147"><text:p>147</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B149]*[.C149]" office:value-type="float" office:value="203080.5" table:style-name="ce70"><text:p>203080.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-27T08:00:00.000Z" table:style-name="ce71"><text:p>5/27/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 148</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1382.5" table:style-name="ce69"><text:p>1382.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="148"><text:p>148</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B150]*[.C150]" office:value-type="float" office:value="204610" table:style-name="ce70"><text:p>204610</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-28T08:00:00.000Z" table:style-name="ce71"><text:p>5/28/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 149</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1383.5" table:style-name="ce69"><text:p>1383.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="149"><text:p>149</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B151]*[.C151]" office:value-type="float" office:value="206141.5" table:style-name="ce70"><text:p>206141.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-29T08:00:00.000Z" table:style-name="ce71"><text:p>5/29/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 150</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1384.5" table:style-name="ce69"><text:p>1384.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="150"><text:p>150</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B152]*[.C152]" office:value-type="float" office:value="207675" table:style-name="ce70"><text:p>207675</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-30T08:00:00.000Z" table:style-name="ce71"><text:p>5/30/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 151</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1385.5" table:style-name="ce69"><text:p>1385.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="151"><text:p>151</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B153]*[.C153]" office:value-type="float" office:value="209210.5" table:style-name="ce70"><text:p>209210.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-05-31T08:00:00.000Z" table:style-name="ce71"><text:p>5/31/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 152</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1386.5" table:style-name="ce69"><text:p>1386.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="152"><text:p>152</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B154]*[.C154]" office:value-type="float" office:value="210748" table:style-name="ce70"><text:p>210748</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-01T08:00:00.000Z" table:style-name="ce71"><text:p>6/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 153</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1387.5" table:style-name="ce69"><text:p>1387.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="153"><text:p>153</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B155]*[.C155]" office:value-type="float" office:value="212287.5" table:style-name="ce70"><text:p>212287.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-02T08:00:00.000Z" table:style-name="ce71"><text:p>6/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 154</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1388.5" table:style-name="ce69"><text:p>1388.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="154"><text:p>154</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B156]*[.C156]" office:value-type="float" office:value="213829" table:style-name="ce70"><text:p>213829</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-03T08:00:00.000Z" table:style-name="ce71"><text:p>6/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 155</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1389.5" table:style-name="ce69"><text:p>1389.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="155"><text:p>155</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B157]*[.C157]" office:value-type="float" office:value="215372.5" table:style-name="ce70"><text:p>215372.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-04T08:00:00.000Z" table:style-name="ce71"><text:p>6/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 156</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1390.5" table:style-name="ce69"><text:p>1390.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="156"><text:p>156</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B158]*[.C158]" office:value-type="float" office:value="216918" table:style-name="ce70"><text:p>216918</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-05T08:00:00.000Z" table:style-name="ce71"><text:p>6/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 157</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1391.5" table:style-name="ce69"><text:p>1391.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="157"><text:p>157</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B159]*[.C159]" office:value-type="float" office:value="218465.5" table:style-name="ce70"><text:p>218465.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-06T08:00:00.000Z" table:style-name="ce71"><text:p>6/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 158</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1392.5" table:style-name="ce69"><text:p>1392.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="158"><text:p>158</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B160]*[.C160]" office:value-type="float" office:value="220015" table:style-name="ce70"><text:p>220015</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-07T08:00:00.000Z" table:style-name="ce71"><text:p>6/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 159</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1393.5" table:style-name="ce69"><text:p>1393.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="159"><text:p>159</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B161]*[.C161]" office:value-type="float" office:value="221566.5" table:style-name="ce70"><text:p>221566.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-08T08:00:00.000Z" table:style-name="ce71"><text:p>6/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 160</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1394.5" table:style-name="ce69"><text:p>1394.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="160"><text:p>160</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B162]*[.C162]" office:value-type="float" office:value="223120" table:style-name="ce70"><text:p>223120</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-09T08:00:00.000Z" table:style-name="ce71"><text:p>6/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 161</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1395.5" table:style-name="ce69"><text:p>1395.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="161"><text:p>161</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B163]*[.C163]" office:value-type="float" office:value="224675.5" table:style-name="ce70"><text:p>224675.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-10T08:00:00.000Z" table:style-name="ce71"><text:p>6/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 162</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1396.5" table:style-name="ce69"><text:p>1396.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="162"><text:p>162</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B164]*[.C164]" office:value-type="float" office:value="226233" table:style-name="ce70"><text:p>226233</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-11T08:00:00.000Z" table:style-name="ce71"><text:p>6/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 163</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1397.5" table:style-name="ce69"><text:p>1397.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="163"><text:p>163</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B165]*[.C165]" office:value-type="float" office:value="227792.5" table:style-name="ce70"><text:p>227792.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-12T08:00:00.000Z" table:style-name="ce71"><text:p>6/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 164</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1398.5" table:style-name="ce69"><text:p>1398.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="164"><text:p>164</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B166]*[.C166]" office:value-type="float" office:value="229354" table:style-name="ce70"><text:p>229354</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-13T08:00:00.000Z" table:style-name="ce71"><text:p>6/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 165</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1399.5" table:style-name="ce69"><text:p>1399.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="165"><text:p>165</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B167]*[.C167]" office:value-type="float" office:value="230917.5" table:style-name="ce70"><text:p>230917.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-14T08:00:00.000Z" table:style-name="ce71"><text:p>6/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 166</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1400.5" table:style-name="ce69"><text:p>1400.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="166"><text:p>166</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B168]*[.C168]" office:value-type="float" office:value="232483" table:style-name="ce70"><text:p>232483</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-15T08:00:00.000Z" table:style-name="ce71"><text:p>6/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 167</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1401.5" table:style-name="ce69"><text:p>1401.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="167"><text:p>167</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B169]*[.C169]" office:value-type="float" office:value="234050.5" table:style-name="ce70"><text:p>234050.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-16T08:00:00.000Z" table:style-name="ce71"><text:p>6/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 168</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1402.5" table:style-name="ce69"><text:p>1402.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="168"><text:p>168</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B170]*[.C170]" office:value-type="float" office:value="235620" table:style-name="ce70"><text:p>235620</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-17T08:00:00.000Z" table:style-name="ce71"><text:p>6/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 169</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1403.5" table:style-name="ce69"><text:p>1403.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="169"><text:p>169</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B171]*[.C171]" office:value-type="float" office:value="237191.5" table:style-name="ce70"><text:p>237191.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-18T08:00:00.000Z" table:style-name="ce71"><text:p>6/18/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 170</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1404.5" table:style-name="ce69"><text:p>1404.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="170"><text:p>170</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B172]*[.C172]" office:value-type="float" office:value="238765" table:style-name="ce70"><text:p>238765</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-19T08:00:00.000Z" table:style-name="ce71"><text:p>6/19/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 171</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1405.5" table:style-name="ce69"><text:p>1405.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="171"><text:p>171</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B173]*[.C173]" office:value-type="float" office:value="240340.5" table:style-name="ce70"><text:p>240340.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-20T08:00:00.000Z" table:style-name="ce71"><text:p>6/20/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 172</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1406.5" table:style-name="ce69"><text:p>1406.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="172"><text:p>172</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B174]*[.C174]" office:value-type="float" office:value="241918" table:style-name="ce70"><text:p>241918</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-21T08:00:00.000Z" table:style-name="ce71"><text:p>6/21/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 173</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1407.5" table:style-name="ce69"><text:p>1407.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="173"><text:p>173</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B175]*[.C175]" office:value-type="float" office:value="243497.5" table:style-name="ce70"><text:p>243497.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-22T08:00:00.000Z" table:style-name="ce71"><text:p>6/22/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 174</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1408.5" table:style-name="ce69"><text:p>1408.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="174"><text:p>174</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B176]*[.C176]" office:value-type="float" office:value="245079" table:style-name="ce70"><text:p>245079</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-23T08:00:00.000Z" table:style-name="ce71"><text:p>6/23/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 175</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1409.5" table:style-name="ce69"><text:p>1409.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="175"><text:p>175</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B177]*[.C177]" office:value-type="float" office:value="246662.5" table:style-name="ce70"><text:p>246662.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-24T08:00:00.000Z" table:style-name="ce71"><text:p>6/24/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 176</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1410.5" table:style-name="ce69"><text:p>1410.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="176"><text:p>176</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B178]*[.C178]" office:value-type="float" office:value="248248" table:style-name="ce70"><text:p>248248</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-25T08:00:00.000Z" table:style-name="ce71"><text:p>6/25/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 177</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1411.5" table:style-name="ce69"><text:p>1411.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="177"><text:p>177</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B179]*[.C179]" office:value-type="float" office:value="249835.5" table:style-name="ce70"><text:p>249835.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-26T08:00:00.000Z" table:style-name="ce71"><text:p>6/26/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 178</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1412.5" table:style-name="ce69"><text:p>1412.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="178"><text:p>178</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B180]*[.C180]" office:value-type="float" office:value="251425" table:style-name="ce70"><text:p>251425</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-27T08:00:00.000Z" table:style-name="ce71"><text:p>6/27/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 179</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1413.5" table:style-name="ce69"><text:p>1413.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="179"><text:p>179</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B181]*[.C181]" office:value-type="float" office:value="253016.5" table:style-name="ce70"><text:p>253016.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-28T08:00:00.000Z" table:style-name="ce71"><text:p>6/28/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 180</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1414.5" table:style-name="ce69"><text:p>1414.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="180"><text:p>180</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B182]*[.C182]" office:value-type="float" office:value="254610" table:style-name="ce70"><text:p>254610</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-29T08:00:00.000Z" table:style-name="ce71"><text:p>6/29/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 181</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1415.5" table:style-name="ce69"><text:p>1415.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="181"><text:p>181</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B183]*[.C183]" office:value-type="float" office:value="256205.5" table:style-name="ce70"><text:p>256205.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-06-30T08:00:00.000Z" table:style-name="ce71"><text:p>6/30/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 182</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1416.5" table:style-name="ce69"><text:p>1416.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="182"><text:p>182</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B184]*[.C184]" office:value-type="float" office:value="257803" table:style-name="ce70"><text:p>257803</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-01T08:00:00.000Z" table:style-name="ce71"><text:p>7/1/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 183</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1417.5" table:style-name="ce69"><text:p>1417.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="183"><text:p>183</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B185]*[.C185]" office:value-type="float" office:value="259402.5" table:style-name="ce70"><text:p>259402.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-02T08:00:00.000Z" table:style-name="ce71"><text:p>7/2/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 184</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1418.5" table:style-name="ce69"><text:p>1418.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="184"><text:p>184</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B186]*[.C186]" office:value-type="float" office:value="261004" table:style-name="ce70"><text:p>261004</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-03T08:00:00.000Z" table:style-name="ce71"><text:p>7/3/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 185</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1419.5" table:style-name="ce69"><text:p>1419.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="185"><text:p>185</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B187]*[.C187]" office:value-type="float" office:value="262607.5" table:style-name="ce70"><text:p>262607.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-04T08:00:00.000Z" table:style-name="ce71"><text:p>7/4/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 186</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1420.5" table:style-name="ce69"><text:p>1420.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="186"><text:p>186</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B188]*[.C188]" office:value-type="float" office:value="264213" table:style-name="ce70"><text:p>264213</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-05T08:00:00.000Z" table:style-name="ce71"><text:p>7/5/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 187</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1421.5" table:style-name="ce69"><text:p>1421.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="187"><text:p>187</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B189]*[.C189]" office:value-type="float" office:value="265820.5" table:style-name="ce70"><text:p>265820.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-06T08:00:00.000Z" table:style-name="ce71"><text:p>7/6/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 188</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1422.5" table:style-name="ce69"><text:p>1422.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="188"><text:p>188</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B190]*[.C190]" office:value-type="float" office:value="267430" table:style-name="ce70"><text:p>267430</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-07T08:00:00.000Z" table:style-name="ce71"><text:p>7/7/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 189</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1423.5" table:style-name="ce69"><text:p>1423.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="189"><text:p>189</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B191]*[.C191]" office:value-type="float" office:value="269041.5" table:style-name="ce70"><text:p>269041.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-08T08:00:00.000Z" table:style-name="ce71"><text:p>7/8/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 190</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1424.5" table:style-name="ce69"><text:p>1424.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="190"><text:p>190</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B192]*[.C192]" office:value-type="float" office:value="270655" table:style-name="ce70"><text:p>270655</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-09T08:00:00.000Z" table:style-name="ce71"><text:p>7/9/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 191</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1425.5" table:style-name="ce69"><text:p>1425.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="191"><text:p>191</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B193]*[.C193]" office:value-type="float" office:value="272270.5" table:style-name="ce70"><text:p>272270.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-10T08:00:00.000Z" table:style-name="ce71"><text:p>7/10/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 192</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1426.5" table:style-name="ce69"><text:p>1426.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="192"><text:p>192</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B194]*[.C194]" office:value-type="float" office:value="273888" table:style-name="ce70"><text:p>273888</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-11T08:00:00.000Z" table:style-name="ce71"><text:p>7/11/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 193</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1427.5" table:style-name="ce69"><text:p>1427.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="193"><text:p>193</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B195]*[.C195]" office:value-type="float" office:value="275507.5" table:style-name="ce70"><text:p>275507.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-12T08:00:00.000Z" table:style-name="ce71"><text:p>7/12/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 194</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1428.5" table:style-name="ce69"><text:p>1428.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="194"><text:p>194</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B196]*[.C196]" office:value-type="float" office:value="277129" table:style-name="ce70"><text:p>277129</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-13T08:00:00.000Z" table:style-name="ce71"><text:p>7/13/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 195</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1429.5" table:style-name="ce69"><text:p>1429.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="195"><text:p>195</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B197]*[.C197]" office:value-type="float" office:value="278752.5" table:style-name="ce70"><text:p>278752.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-14T08:00:00.000Z" table:style-name="ce71"><text:p>7/14/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 196</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1430.5" table:style-name="ce69"><text:p>1430.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="196"><text:p>196</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B198]*[.C198]" office:value-type="float" office:value="280378" table:style-name="ce70"><text:p>280378</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-15T08:00:00.000Z" table:style-name="ce71"><text:p>7/15/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 197</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1431.5" table:style-name="ce69"><text:p>1431.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="197"><text:p>197</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B199]*[.C199]" office:value-type="float" office:value="282005.5" table:style-name="ce70"><text:p>282005.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-16T08:00:00.000Z" table:style-name="ce71"><text:p>7/16/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 198</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1432.5" table:style-name="ce69"><text:p>1432.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="198"><text:p>198</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B200]*[.C200]" office:value-type="float" office:value="283635" table:style-name="ce70"><text:p>283635</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-17T08:00:00.000Z" table:style-name="ce71"><text:p>7/17/24</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>Part 199</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1433.5" table:style-name="ce69"><text:p>1433.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="199"><text:p>199</text:p></table:table-cell>
+          <table:table-cell table:formula="of:=[.B201]*[.C201]" office:value-type="float" office:value="285266.5" table:style-name="ce70"><text:p>285266.5</text:p></table:table-cell>
+          <table:table-cell office:value-type="date" office:date-value="2024-07-18T08:00:00.000Z" table:style-name="ce71"><text:p>7/18/24</text:p></table:table-cell>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="Hidden notes" table:style-name="ta1">
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>secret</text:p></table:table-cell>
+          <table:table-cell office:value-type="float" office:value="1"><text:p>1</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>x</text:p></table:table-cell>
+          <table:table-cell office:value-type="boolean" office:boolean-value="true"><text:p>TRUE</text:p></table:table-cell>
+        </table:table-row>
+      </table:table>
+      <table:table table:name="Odd" table:style-name="ta1">
+        <table:table-row>
+          <table:table-cell office:value-type="string"><text:p>link</text:p></table:table-cell>
+          <table:table-cell office:value-type="string"><text:p>boom</text:p></table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:formula="of:=WEBSERVICE(&quot;https://example.com/x&quot;)" office:value-type="string"><text:p></text:p></table:table-cell>
+          <table:table-cell />
+        </table:table-row>
+      </table:table>
+      <table:table table:name="Empty" table:style-name="ta1">
+        <table:table-row>
+          <table:table-cell />
+        </table:table-row>
+      </table:table>
+    </office:spreadsheet>
+  </office:body>
+</office:document>

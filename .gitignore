@@ -1,0 +1,15 @@
+node_modules
+dist
+build-conf
+test-results
+playwright-report
+.DS_Store
+.claude
+graphify-out
+*.log
+dist-*
+shots
+public/samples/key.pem
+public/licences.txt
+# Throwaway keys. make_cert.sh makes them again.
+tests/fixtures/data/*.key

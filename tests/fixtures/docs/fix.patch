@@ -1,0 +1,24 @@
+From 1234 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] Fix the gauge
+
+---
+diff --git a/src/gauge.py b/src/gauge.py
+index 1..2 100644
+--- a/src/gauge.py
++++ b/src/gauge.py
+@@ -1,5 +1,6 @@ def mean(levels):
+ def mean(levels):
+-    return sum(levels) / len(levels)
++    ok = [x for x in levels if x]
++    return sum(ok) / len(ok)
+ 
+ # end
+--- not a header
++++ not one either
+diff --git a/old.txt b/new.txt
+similarity index 100%
+rename from old.txt
+rename to new.txt
+diff --git a/a.png b/a.png
+new file mode 100644
+Binary files /dev/null and b/a.png differ

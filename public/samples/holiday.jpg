@@ -1,0 +1,9 @@
+#!/bin/sh
+# This file is called holiday.jpg, but it is not a photo. It is a script.
+#
+# It does nothing harmful: it would print one line. But a real attacker counts
+# on you reading the name and not the contents.
+#
+# Seethrough looks at what is in a file, not at what it is called, and it never
+# runs anything it finds.
+echo "A photo would not be able to print this."

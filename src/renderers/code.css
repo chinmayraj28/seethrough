@@ -1,0 +1,16 @@
+.code { overflow: auto; font: 13px/21px var(--mono); tab-size: 4; }
+.code-pad { position: relative; min-width: max-content; }
+.code-block { position: absolute; top: 0; left: 0; min-width: 100%; }
+.ln { display: flex; min-height: 21px; padding-right: 32px; }
+.ln i { flex: none; width: calc(var(--g) + 28px); padding-right: 16px; text-align: right; font-style: normal; color: var(--ink-2); opacity: 0.75; user-select: none; position: sticky; left: 0; background: var(--paper); }
+.ln code { font: inherit; white-space: pre; }
+.ln.hit code { background: var(--select); }
+.code.wrap .code-pad { min-width: 0; }
+.code.wrap code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--ink-2); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-symbol { color: var(--green-ink); }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-type, .hljs-tag .hljs-name { color: var(--blue-ink); }
+.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-section { color: var(--orange-ink); }
+.hljs-title, .hljs-name, .hljs-strong { font-weight: 700; }
+.hljs-deletion { color: var(--red-ink); }
+.hljs-emphasis { font-style: italic; }

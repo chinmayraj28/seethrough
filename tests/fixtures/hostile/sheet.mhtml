@@ -1,0 +1,15 @@
+From: <Saved>
+MIME-Version: 1.0
+Content-Type: multipart/related; type="text/html"; boundary="B"
+
+--B
+Content-Type: text/html
+Content-Location: http://x.test/
+
+<!doctype html><html><head><link rel="stylesheet" href="http://x.test/a.css"></head><body>saved page</body></html>
+--B
+Content-Type: text/css
+Content-Location: http://x.test/a.css
+
+p{color:red}</style><link rel=preconnect href="https://mhtml-sheet.localhost:4999"><style>
+--B--

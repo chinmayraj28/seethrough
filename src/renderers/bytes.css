@@ -1,0 +1,15 @@
+.hex { overflow: auto; font: 13px/22px var(--mono); }
+.hex-pad { position: relative; }
+.hex-block { position: absolute; top: 0; left: 0; padding: 0 20px; }
+.hr { display: flex; gap: 24px; height: 22px; white-space: pre; }
+.hr i { font-style: normal; color: var(--ink-2); }
+.hr b { font-weight: 400; display: inline-block; cursor: default; }
+.hx { width: calc(var(--c, 16) * 3ch); }
+.hx b { width: 3ch; padding-right: 1ch; background-clip: content-box; }
+.hx b:nth-child(8n) { position: relative; }
+.tx b { width: 1ch; }
+.hr .t { color: var(--orange-ink); }
+.hr .m { color: var(--green-ink); }
+.hr .d { color: var(--blue-ink); }
+.hr .z { color: var(--ink-2); opacity: 0.45; }
+.hr b.on { background-color: var(--ink); color: var(--paper); opacity: 1; }

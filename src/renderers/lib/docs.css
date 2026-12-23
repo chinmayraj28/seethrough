@@ -1,0 +1,16 @@
+/* shared by the document viewers */
+/* long content must not widen the column */
+.split:has(> .with-side) { grid-template-columns: minmax(0, 1fr); }
+.with-side { display: flex; min-height: 0; position: relative; }
+.with-side > :not(.side) { flex: 1; min-width: 0; overflow: auto; }
+.side { flex: none; width: 260px; overflow: auto; border-right: 1px solid var(--line); padding: 8px 0; background: var(--card); }
+.mark { display: block; width: 100%; padding: 6px 16px; border: 0; background: none; text-align: left; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); overflow-wrap: anywhere; }
+.mark:hover { color: var(--ink); }
+.mark[aria-current] { color: var(--ink); background: var(--paper-2); }
+.mark:focus-visible { outline-offset: -2px; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.gone { display: inline-block; padding: 2px 8px; border: 1px dashed var(--line); color: var(--ink-2); font-size: 13px; }
+.docs-lead { margin: 0 0 4px; }
+@media (max-width: 760px) {
+  .side { position: absolute; inset: 0; width: auto; border: 0; z-index: 2; }
+}

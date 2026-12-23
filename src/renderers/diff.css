@@ -1,0 +1,21 @@
+.diff { padding: 16px; }
+.diff-intro { margin: 0 0 16px; font: 13px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.diff details { border: 1px solid var(--line); border-radius: 4px; background: var(--card); margin-bottom: 14px; }
+.diff summary { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 10px 14px; cursor: pointer; font-size: 14px; }
+.diff details[open] > summary { border-bottom: 1px solid var(--line); }
+.diff-name { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.diff-count { font: 13px var(--mono); white-space: nowrap; }
+summary .diff-count { margin-left: auto; }
+.diff-count .plus { color: var(--green-ink); }
+.diff-count .minus { color: var(--red-ink); }
+.diff-lines { overflow-x: auto; }
+.diff table { border-collapse: collapse; font: 12.5px/20px var(--mono); min-width: 100%; }
+.diff td { padding: 0 10px; white-space: pre; vertical-align: top; tab-size: 4; }
+.diff td:nth-child(-n + 2):not(:last-child) { width: 1px; text-align: right; color: var(--ink-2); user-select: none; font-size: 11.5px; }
+.diff td i { font-style: normal; display: inline-block; width: 16px; color: var(--ink-2); user-select: none; }
+.diff tr.add { background: color-mix(in srgb, var(--green) 14%, transparent); }
+.diff tr.del { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.diff tr.hunk { color: var(--ink-2); background: var(--paper-2); }
+.diff tr.end { color: var(--ink-2); font-style: italic; }
+.diff-note { margin: 0; padding: 10px 14px; font-size: 13.5px; }
+@media (max-width: 760px) { .diff { padding: 8px; } .diff td { padding: 0 6px; } }

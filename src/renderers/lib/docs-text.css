@@ -1,0 +1,27 @@
+/* pages of text: RTF, OpenDocument, old Word */
+.text-scroll { height: 100%; overflow: auto; background: var(--paper-2); }
+.sheet.rtf { font: 12pt/1.35 Georgia, 'Times New Roman', serif; }
+.sheet.rtf :is(p, h1, h2, h3, h4, h5, h6) { margin: 0; font-size: inherit; font-weight: inherit; white-space: pre-wrap; min-height: 1em; }
+.sheet.rtf img, .sheet.odt img { max-width: 100%; height: auto; }
+.sheet.rtf table, .sheet.odt table { border-collapse: collapse; width: 100%; margin: 6pt 0; table-layout: fixed; }
+.sheet.rtf td, .sheet.odt td { padding: 3pt 5pt; vertical-align: top; }
+.sheet.rtf table.lined td { border: 1px solid #9aa5ab; }
+.rtf-mark { display: inline-block; min-width: 14pt; margin-left: -16pt; padding-right: 2pt; text-indent: 0; }
+.rtf-break { border-top: 1px dashed #c6d2d3; padding-top: 18pt; margin-top: 18pt !important; }
+.sheet a { color: #174fa5; }
+.sheet .gone { border-color: #b7c3c6; color: #4a5f6b; }
+.sheet.book { font: 17px/1.6 Georgia, 'Times New Roman', serif; }
+.sheet.book :is(h1, h2, h3, h4) { line-height: 1.25; text-align: center; margin: 1.4em 0 0.8em; }
+.sheet.book p { margin: 0 0 0.6em; }
+.sheet.book img { display: block; max-width: 100%; margin: 16px auto; }
+.sheet.book .link { color: #174fa5; font: inherit; }
+.sheet.book blockquote { margin: 1em 0 1em 2em; }
+.sheet.odt { font: 12pt/1.25 Georgia, 'Times New Roman', serif; width: min(var(--page, 21cm), calc(100% - 48px)); }
+.sheet.odt :is(p, h1, h2, h3, h4, h5, h6) { margin: 0; min-height: 1em; }
+.sheet.odt :is(ul, ol) { margin: 0; padding-left: 1.6em; }
+.sheet.odt li > p { margin-left: 0 !important; text-indent: 0 !important; }
+.odt-frame { display: inline-block; vertical-align: bottom; max-width: 100%; }
+.odt-frame > img { width: 100%; }
+.odt-note { font-size: 10pt; }
+.odt-note > p { display: inline; }
+@media (max-width: 760px) { .sheet.odt { width: 100%; } .sheet.odt col { width: auto !important; } }

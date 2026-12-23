@@ -3,8 +3,12 @@ import { Made, Raw } from './data-values';
 
 export interface Op { at: number; name: string; arg: string }
 /** `hidden` is set when the file works the name out as it loads, so it cannot be read here. */
-export interface Import { name: string; at: number; called: boolean; risky: boolean; hidden?: boolean }
-export interface Pickle { roots: unknown[]; imports: Import[]; ops: Op[]; protocol: number; count: number }
+export interface Import { name: string; at: number; called: boolean; risk: Risk; hidden?: boolean }
+/** `unknown` is the honest answer for most names: nobody has checked what they do. */
+export type Risk = 'danger' | 'known' | 'unknown';
+export interface Pickle { roots: unknown[]; imports: Import[]; ops: Op[]; protocol: number; count: number;
+  /** Why reading stopped early. Python would already have acted on everything before that point. */
+  broken?: string }
 
 class Global { constructor(readonly name: string) {} }
 class Mark {}
@@ -42,13 +46,14 @@ export function readPickle(b: Uint8Array): Pickle {
   const line = () => { const e = b.indexOf(10, r.p); if (e < 0 || e - r.p > 1 << 20) throw bad(); const s = utf8(b.subarray(r.p, e)); r.p = e + 1; return s.replace(/\r$/, ''); };
   const len8 = () => { const n = r.n64(); if (n > r.left) throw bad(); return n; };
   const global = (mod: string, name: string, at: number) => {
+    if (!PLAIN.test(mod) || !PLAIN.test(name)) return secret('a name with characters that Python names do not have', at);
     const full = `${mod}.${name}`;
-    if (!imports.has(full)) imports.set(full, { name: full, at, called: false, risky: dangerous(mod, name) });
+    if (!imports.has(full)) imports.set(full, { name: full, at, called: false, risk: riskOf(mod, name) });
     return new Global(full);
   };
   /** A name that cannot be known without running the file. It is treated as the worst case. */
   const secret = (name: string, at: number) => {
-    if (!imports.has(name)) imports.set(name, { name, at, called: false, risky: true, hidden: true });
+    if (!imports.has(name)) imports.set(name, { name, at, called: false, risk: 'danger', hidden: true });
     return new Global(name);
   };
   const show = (v: unknown): unknown => (v instanceof Global ? new Made(v.name) : v);
@@ -72,7 +77,10 @@ export function readPickle(b: Uint8Array): Pickle {
     }
   };
 
-  while (r.left > 0) {
+  let broken: string | undefined;
+  // Python acts on each instruction as it reads it, so a file that breaks halfway can
+  // still have done its harm. What was found before the break is kept and reported.
+  try { while (r.left > 0) {
     const at = r.p, op = r.u8(), name = NAMES[op];
     if (!name) { if (roots.length && !stack.length) break; throw new Error(count ? `This pickle is damaged near byte ${at}.` : 'This is not a Python pickle.'); }
     if (++count > MAX) throw new Error('This pickle has more than five million steps, so reading stopped.');
@@ -100,8 +108,8 @@ export function readPickle(b: Uint8Array): Pickle {
       case 'LONG4': push(long(r.bytes(r.u32()))); break;
       case 'FLOAT': push(Number(line())); break;
       case 'BINFLOAT': r.le = false; push(r.f64()); r.le = true; break;
-      case 'STRING': push(line().replace(/^(['"])([\s\S]*)\1$/, '$2')); break;
-      case 'UNICODE': push(line().replace(/\\u([\da-f]{4})/gi, (_, x: string) => String.fromCharCode(parseInt(x, 16)))); break;
+      case 'STRING': push(unquote(line())); break;
+      case 'UNICODE': push(rawUnicode(line())); break;
       case 'BINSTRING': case 'SHORT_BINSTRING': { const x = r.bytes(op === 0x55 ? r.u8() : r.u32()); push(x.every((v) => (v >= 32 && v < 127) || v === 9 || v === 10 || v === 13) ? latin(x) : x); break; }
       case 'BINUNICODE': push(r.utf8(r.u32())); break;
       case 'SHORT_BINUNICODE': push(r.utf8(r.u8())); break;
@@ -146,26 +154,56 @@ export function readPickle(b: Uint8Array): Pickle {
     if (ops.length < KEEP) ops.push({ at, name, arg });
   }
   if (!roots.length) throw new Error('This pickle stops before its end. It is incomplete or damaged.');
-  return { roots, imports: [...imports.values()], ops, protocol, count };
+  } catch (e) {
+    if (!imports.size) throw e;
+    broken = e instanceof Error ? e.message : String(e);
+  }
+  return { roots, imports: [...imports.values()], ops, protocol, count, broken };
 }
 
-const RISKY = /^(os|posix|nt|subprocess|sys|shutil|socket|pty|ctypes|runpy|importlib|webbrowser|commands|multiprocessing|asyncio|code|codeop|bdb|pdb|timeit|cProfile|profile|trace|pip|requests|urllib|urllib2|http|ftplib|smtplib|telnetlib|platform|signal|tempfile|pathlib|builtins|__builtin__|__main__|marshal|types|pydoc|idlelib|torch\.hub|numpy\.testing\._private\.utils|operator|functools)(\.|$)/;
-const FINE = /^(builtins|__builtin__)\.(set|frozenset|list|dict|tuple|int|float|bool|str|bytes|bytearray|complex|object|range|slice|print|Exception|\w+Error)$|^(functools\.partial|types\.SimpleNamespace|pathlib\.(Pure)?(Posix|Windows)?Path|operator\.itemgetter|platform\.\w+)$/;
-
+const RISKY = /^(os|posix|nt|subprocess|sys|shutil|socket|pty|ctypes|runpy|importlib|webbrowser|commands|multiprocessing|asyncio|code|codeop|bdb|pdb|timeit|cProfile|profile|trace|pip|requests|urllib|urllib2|http|ftplib|smtplib|telnetlib|platform|signal|tempfile|pathlib|builtins|__builtin__|__main__|marshal|types|pydoc|idlelib|posixsubprocess|winapi|winreg|msvcrt|imp|zipimport|site|gc|inspect|pickle|cPickle|dill|cloudpickle|shelve|distutils|setuptools|ensurepip|venv|doctest|xmlrpc|poplib|imaplib|nntplib|ssl|antigravity|torch\.hub|numpy\.testing\._private\.utils|operator|functools)(\.|$)/;
+const FINE = new RegExp(`^(?:${[
+  '(?:builtins|__builtin__)\\.(?:set|frozenset|list|dict|tuple|int|float|bool|str|bytes|bytearray|complex|object|range|slice|Exception|\\w+Error)',
+  'functools\\.partial', 'operator\\.itemgetter', 'types\\.SimpleNamespace', 'pathlib\\.(?:Pure)?(?:Posix|Windows)?Path',
+  'platform\\.(?:system|machine|node|release|version|processor|architecture|python_version|uname|uname_result)',
+  'collections\\.(?:OrderedDict|defaultdict|deque|Counter|ChainMap)',
+  'datetime\\.(?:date|datetime|time|timedelta|timezone)', 'decimal\\.Decimal', 'fractions\\.Fraction', 'uuid\\.UUID', 'zoneinfo\\.ZoneInfo\\._unpickle',
+  '(?:copyreg|copy_reg)\\._reconstructor', '_codecs\\.encode', 'array\\.(?:array|_array_reconstructor)',
+  'numpy\\.(?:ndarray|dtype|bool_?|u?int(?:8|16|32|64)|float(?:16|32|64)|complex(?:64|128)|str_|bytes_|datetime64|timedelta64)',
+  'numpy\\.(?:core|_core)\\.multiarray\\.(?:_reconstruct|scalar)', 'numpy\\.(?:core|_core)\\.numeric\\._frombuffer', 'numpy\\.ma\\.core\\._mareconstruct',
+  'torch\\._utils\\._rebuild_(?:tensor(?:_v2)?|parameter)', 'torch\\.\\w+Storage', 'torch\\.(?:Size|device)',
+].join('|')})$`);
 const CALLS = /^(eval|exec|execfile|compile|system|popen|__import__|load_module|loads?|open|getattr|setattr)$/;
+const PLAIN = /^[\p{L}\p{N}_]+(\.[\p{L}\p{N}_]+)*$/u;
 
 /**
- * Whether loading this name could run commands, reach the network or load more
- * code. A dotted name walks from one object to the next ("os.system" inside any
- * module that imported os), so every step of it is judged and not only the first.
+ * What loading a name could do. No list of bad names is ever complete, so a name
+ * is only called known when it is on a short list of harmless ones, and anything
+ * that is on neither list is reported as unknown.
+ *
+ * A dotted name walks from one object to the next ("_os.system" inside any module
+ * that imported os), so every step is judged. Only a walk through classes, which
+ * start with a capital by custom, is left as unknown.
  */
-export function dangerous(mod: string, name: string): boolean {
+export function riskOf(mod: string, name: string): Risk {
   const full = `${mod}.${name}`;
-  if (FINE.test(full)) return false;
-  const steps = name.split('.');
-  if (CALLS.test(steps.at(-1)!)) return true;
-  if (steps.length > 1 && steps.some((x, i) => /^__\w+__$/.test(x) || RISKY.test(steps.slice(i).join('.')))) return true;
-  // A plain class from the program that wrote the file.
-  if (mod === '__main__') return /^__\w+__$/.test(name) || RISKY.test(name);
-  return RISKY.test(full);
+  if (FINE.test(full)) return 'known';
+  const steps = name.split('.'), bare = (x: string) => x.replace(/^_+/, '');
+  if (CALLS.test(steps.at(-1)!)) return 'danger';
+  if (steps.slice(0, -1).some((x) => !/^\p{Lu}/u.test(x)) || (steps.length > 1 && /^__\w+__$/.test(steps.at(-1)!))) return 'danger';
+  // A plain class from the program that wrote the file, unless it is a module that program imported.
+  if (mod === '__main__') return /^__\w+__$/.test(name) || RISKY.test(bare(name)) ? 'danger' : 'unknown';
+  return RISKY.test(full) || RISKY.test(bare(mod)) ? 'danger' : 'unknown';
 }
+
+const ESC: Record<string, string> = { a: '\x07', b: '\b', f: '\f', n: '\n', r: '\r', t: '\t', v: '\v', '\\': '\\', "'": "'", '"': '"' };
+/** A quoted string with the same escapes Python undoes. Anything else keeps its backslash, as in Python. */
+export const unquote = (s: string): string =>
+  s.trimEnd().replace(/^(['"])([\s\S]*)\1$/, '$2').replace(/\\(?:x([\da-fA-F]{2})|([0-7]{1,3})|([abfnrtv\\'"]))/g,
+    (_, hex?: string, oct?: string, c?: string) => (hex ? String.fromCharCode(parseInt(hex, 16)) : oct ? String.fromCharCode(parseInt(oct, 8) & 255) : ESC[c!]!));
+/** Python's raw-unicode-escape: \u and \U count only after an odd number of backslashes. */
+export const rawUnicode = (s: string): string =>
+  s.replace(/(\\+)(?:u([\da-fA-F]{4})|U([\da-fA-F]{8}))/g, (all, b: string, u?: string, U?: string) => {
+    const n = parseInt(u ?? U!, 16);
+    return b.length % 2 && n <= 0x10ffff ? b.slice(1) + String.fromCodePoint(n) : all;
+  });

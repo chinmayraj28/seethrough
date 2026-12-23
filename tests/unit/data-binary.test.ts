@@ -6,7 +6,7 @@ import { bencode, bplist, cbor, msgpack, nbt } from '../../src/renderers/lib/dat
 import { asn1, oid } from '../../src/renderers/lib/data-asn1';
 import { cert } from '../../src/renderers/lib/data-x509';
 import { b64, jks, pgp, sshPublic } from '../../src/renderers/lib/data-keys';
-import { dangerous, readPickle } from '../../src/renderers/lib/data-pickle';
+import { rawUnicode, readPickle, riskOf, unquote } from '../../src/renderers/lib/data-pickle';
 import { npy, npyHead } from '../../src/renderers/lib/data-npy';
 import { openAvro } from '../../src/renderers/lib/data-avro';
 import { readMat } from '../../src/renderers/lib/data-mat';
@@ -87,19 +87,32 @@ describe('pickles', () => {
     expect(p.imports.map((i) => i.name)).toContain('posix.system');
     expect(p.imports.every((i) => i.called)).toBe(true);
   });
-  it('knows which names are risky', () => {
-    for (const n of ['os.system', 'posix.system', 'subprocess.Popen', 'builtins.eval', '__builtin__.exec', 'webbrowser.open', 'numpy.load', '__main__.eval', '__main__.system', '__main__.__builtins__']) expect(dangerous(...split(n)), n).toBe(true);
+  it('knows which names are dangerous, which are harmless, and which it cannot tell', () => {
+    const risk = (n: string) => riskOf(...split(n));
+    for (const n of ['os.system', 'posix.system', 'subprocess.Popen', 'builtins.eval', '__builtin__.exec', 'webbrowser.open', 'numpy.load', 'platform.popen', '_posixsubprocess.fork_exec', '__main__.eval', '__main__.system', '__main__.__builtins__', '__main__._os']) expect(risk(n), n).toBe('danger');
     // One module, then a walk through what it imported.
-    for (const [m, n] of [['__main__', 'os.system'], ['__main__', '__builtins__.eval'], ['numpy', 'os.execv'], ['shop.models', 'subprocess.run'], ['collections', 'OrderedDict.__class__']] as const) expect(dangerous(m, n), n).toBe(true);
-    for (const n of ['collections.OrderedDict', 'builtins.set', 'numpy.core.multiarray._reconstruct', 'datetime.datetime', '__main__.Boat', 'scipy.signal._ltisys.TransferFunction']) expect(dangerous(...split(n)), n).toBe(false);
-    expect(dangerous('__main__', 'Boat.Engine')).toBe(false);
+    for (const [m, n] of [['__main__', 'os.system'], ['__main__', '__builtins__.eval'], ['numpy', 'os.execv'], ['random', '_os.execv'], ['collections', '_sys.modules'], ['shop.models', 'Boat.os.execv'], ['collections', 'OrderedDict.__class__']] as const) expect(riskOf(m, n), n).toBe('danger');
+    for (const n of ['collections.OrderedDict', 'builtins.set', 'numpy.core.multiarray._reconstruct', 'datetime.datetime', 'platform.system']) expect(risk(n), n).toBe('known');
+    for (const n of ['__main__.Boat', 'scipy.signal._ltisys.TransferFunction', 'shop.models.run']) expect(risk(n), n).toBe('unknown');
+    expect(riskOf('__main__', 'Boat.Engine')).toBe('unknown');
   });
+  const pick = (s: string) => readPickle(Uint8Array.from(s, (c) => c.charCodeAt(0)));
   it('treats a name it cannot read as dangerous', () => {
     // The module name is the result of a call, so it is not known until Python runs it.
-    const built = '\x80\x04cbuiltins\nstr\n\x8c\x02os\x85R\x8c\x06system\x93.';
-    for (const s of [built, '\x80\x02\x82\x01.']) {
-      const p = readPickle(Uint8Array.from(s, (c) => c.charCodeAt(0)));
-      expect(p.imports.some((i) => i.hidden && i.risky)).toBe(true);
+    for (const s of ['\x80\x04cbuiltins\nstr\n\x8c\x02os\x85R\x8c\x06system\x93.', '\x80\x02\x82\x01.', '\x80\x04\x8c\x03o s\x8c\x06system\x93.'])
+      expect(pick(s).imports.some((i) => i.hidden && i.risk === 'danger')).toBe(true);
+  });
+  it('undoes the same escapes as Python', () => {
+    for (const s of ["S'\\x6fs'\n", "S'\\157s'\n", 'V\\u006fs\n', 'V\\U0000006fs\n']) expect(pick(`\x80\x04${s}S'system'\n\x93.`).imports[0]!.name).toBe('os.system');
+    expect(unquote("'\\q\\u006f'")).toBe('\\q\\u006f');
+    expect(rawUnicode('\\\\u006f')).toBe('\\\\u006f');
+    expect(rawUnicode('\\u005cb\\U0001f600')).toBe('\\b\u{1f600}');
+  });
+  it('still reports what a file would do before it breaks', () => {
+    for (const end of ['\xff', '', '.\x80\x04K']) {
+      const p = pick(`\x80\x04cos\nsystem\n(X\x02\x00\x00\x00idtR${end}`);
+      expect(p.imports[0]).toMatchObject({ name: 'os.system', called: true, risk: 'danger' });
+      expect(p.broken).toBeTruthy();
     }
   });
   it('stops at damage', () => expect(() => readPickle(bytes('safe.pkl').subarray(0, 40))).toThrow());

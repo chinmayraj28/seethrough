@@ -108,6 +108,20 @@ describe('pickles', () => {
     expect(rawUnicode('\\\\u006f')).toBe('\\\\u006f');
     expect(rawUnicode('\\u005cb\\U0001f600')).toBe('\\b\u{1f600}');
   });
+  it('follows an item set in a list, as Python does', () => {
+    expect(pick('\x80\x04]K\x01aK\x00K\x02scos\nsystem\n0.')).toMatchObject({ broken: undefined, roots: [[2]], imports: [{ name: 'os.system' }] });
+  });
+  it('is not slowed to a stop by repeated long parts', () => {
+    const start = performance.now();
+    expect(rawUnicode('\\'.repeat(1 << 20))).toHaveLength(1 << 20);
+    const n = 100_000;
+    const put = (s: string) => `X${String.fromCharCode(s.length & 255, (s.length >> 8) & 255, s.length >> 16, 0)}${s}q\x00`;
+    // One long name asked for again and again, one long list passed to every call, and one set added to item by item.
+    pick(`\x80\x04${put('a'.repeat(1 << 20))}0${'h\x00h\x00\x930'.repeat(n)}N.`);
+    pick(`\x80\x04cbuiltins\nset\nq\x010(${'N'.repeat(n)}tq\x000${'h\x01h\x00R0'.repeat(n)}N.`);
+    pick(`\x80\x04cbuiltins\nset\n)R${'Na'.repeat(n)}.`);
+    expect(performance.now() - start).toBeLessThan(8000);
+  });
   it('still reports what a file would do before it breaks', () => {
     for (const end of ['\xff', '', '.\x80\x04K']) {
       const p = pick(`\x80\x04cos\nsystem\n(X\x02\x00\x00\x00idtR${end}`);

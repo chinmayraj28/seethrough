@@ -46,6 +46,8 @@ export function readPickle(b: Uint8Array): Pickle {
   const line = () => { const e = b.indexOf(10, r.p); if (e < 0 || e - r.p > 1 << 20) throw bad(); const s = utf8(b.subarray(r.p, e)); r.p = e + 1; return s.replace(/\r$/, ''); };
   const len8 = () => { const n = r.n64(); if (n > r.left) throw bad(); return n; };
   const global = (mod: string, name: string, at: number) => {
+    // The length comes first: one stored name can be asked for millions of times.
+    if (mod.length > 500 || name.length > 500) return secret('a name far longer than any real one', at);
     if (!PLAIN.test(mod) || !PLAIN.test(name)) return secret('a name with characters that Python names do not have', at);
     const full = `${mod}.${name}`;
     if (!imports.has(full)) imports.set(full, { name: full, at, called: false, risk: riskOf(mod, name) });
@@ -59,19 +61,23 @@ export function readPickle(b: Uint8Array): Pickle {
   const show = (v: unknown): unknown => (v instanceof Global ? new Made(v.name) : v);
   const call = (f: unknown, args: unknown, more: [string, unknown][] = []) => {
     if (f instanceof Global) { const i = imports.get(f.name); if (i) i.called = true; }
-    const name = f instanceof Global ? f.name : f instanceof Made ? `result of ${f.name}` : 'unknown';
-    const list = Array.isArray(args) ? args : [args];
+    const name = f instanceof Global ? f.name : f instanceof Made ? `result of ${f.name.slice(0, 200)}` : 'unknown';
+    // Copied for every call, and a file may pass the same long list to each one.
+    const list = Array.isArray(args) ? args.slice(0, 100) : [args];
+    if (Array.isArray(args) && args.length > 100) more = [[`and ${args.length - 100} more arguments`, new Raw('not shown', 'dim')], ...more];
     return new Made(`${name}(${list.length ? '…' : ''})`, [...list.map((a, i): [string, unknown] => [`argument ${i + 1}`, show(a)]), ...more]);
   };
+  const items = new Map<Made, number>();
   const add = (to: unknown, list: unknown[]) => {
     if (Array.isArray(to)) for (const x of list) to.push(show(x));
-    else if (to instanceof Made) for (const x of list) { if (to.parts.length > KEEP) break; to.parts.push([`item ${to.parts.filter((p) => p[0].startsWith('item')).length + 1}`, show(x)]); }
+    else if (to instanceof Made) for (const x of list) { if (to.parts.length > KEEP) break; const n = (items.get(to) ?? 0) + 1; items.set(to, n); to.parts.push([`item ${n}`, show(x)]); }
     else throw bad();
   };
   const set = (to: unknown, list: unknown[]) => {
     if (list.length % 2) throw bad();
     for (let i = 0; i < list.length; i += 2) {
       if (to instanceof Map) to.set(show(list[i]), show(list[i + 1]));
+      else if (Array.isArray(to)) { const k = list[i]; if (typeof k !== 'number' || !(k < to.length && k >= -to.length)) throw bad(); to[k < 0 ? k + to.length : k] = show(list[i + 1]); }
       else if (to instanceof Made) to.parts.push([typeof list[i] === 'string' ? (list[i] as string) : `key ${to.parts.length}`, show(list[i + 1])]);
       else throw bad();
     }
@@ -155,8 +161,9 @@ export function readPickle(b: Uint8Array): Pickle {
   }
   if (!roots.length) throw new Error('This pickle stops before its end. It is incomplete or damaged.');
   } catch (e) {
-    if (!imports.size) throw e;
-    broken = e instanceof Error ? e.message : String(e);
+    const why = e instanceof Error ? e.message : String(e);
+    if (!imports.size) throw count ? new Error(`${why} That does not make it safe to load in Python.`) : e;
+    broken = why;
   }
   return { roots, imports: [...imports.values()], ops, protocol, count, broken };
 }
@@ -203,7 +210,7 @@ export const unquote = (s: string): string =>
     (_, hex?: string, oct?: string, c?: string) => (hex ? String.fromCharCode(parseInt(hex, 16)) : oct ? String.fromCharCode(parseInt(oct, 8) & 255) : ESC[c!]!));
 /** Python's raw-unicode-escape: \u and \U count only after an odd number of backslashes. */
 export const rawUnicode = (s: string): string =>
-  s.replace(/(\\+)(?:u([\da-fA-F]{4})|U([\da-fA-F]{8}))/g, (all, b: string, u?: string, U?: string) => {
+  s.replace(/(?<!\\)(\\+)(?:u([\da-fA-F]{4})|U([\da-fA-F]{8}))/g, (all, b: string, u?: string, U?: string) => {
     const n = parseInt(u ?? U!, 16);
     return b.length % 2 && n <= 0x10ffff ? b.slice(1) + String.fromCodePoint(n) : all;
   });

@@ -147,7 +147,7 @@ export function page(html: string, resolve?: Resolve, extra = ''): { frame: HTML
   const s = doc.createElement('style');
   s.textContent = BASE + extra;
   doc.head.prepend(s);
-  return { frame: deadPage((doc.doctype ? '<!DOCTYPE html>' : '') + doc.documentElement.outerHTML, (n) => { kept.hidden += n; }), kept, doc };
+  return { frame: deadPage(`<!DOCTYPE html>${doc.documentElement.outerHTML}`, (n) => { kept.hidden += n; }), kept, doc };
 }
 
 /**

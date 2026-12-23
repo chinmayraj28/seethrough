@@ -258,9 +258,14 @@ export const mute = (html: string): string =>
  * the round trip until the exact text the frame will get parses to a page with
  * nothing live in it. Muting a tag also changes the text, and can let out what was
  * inside its attributes, so muted text goes round again like any other.
+ *
+ * The doctype is always there because a frame filled from text never uses the old
+ * parsing rules, and this parser does without one. Then a table inside a paragraph
+ * would be checked in one place and shown in another.
  */
 export function settle(html: string): { html: string; cut: number } {
   let cut = 0;
+  if (!html.startsWith('<!DOCTYPE html>')) html = `<!DOCTYPE html>${html}`;
   for (let i = 0; i < 8; i++) {
     const d = new DOMParser().parseFromString(html, 'text/html');
     let n = 0;
@@ -274,7 +279,7 @@ export function settle(html: string): { html: string; cut: number } {
       continue;
     }
     cut += n;
-    html = (d.doctype ? '<!DOCTYPE html>' : '') + d.documentElement.outerHTML;
+    html = `<!DOCTYPE html>${d.documentElement.outerHTML}`;
   }
   throw new Error('This page is built to change each time it is read, so it cannot be shown safely. The Source view shows its text.');
 }

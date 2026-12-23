@@ -28,6 +28,17 @@ for (const f of ['lookahead.html', 'lookahead-2.html', 'lookahead.eml', 'lookahe
     expect(text).not.toMatch(/<\/?(?:script|iframe|frame|object|embed|base|meta|link|template)\b/i);
   });
 
+for (const f of ['no-doctype.html', 'ignored-tag.html', 'mutation.html', 'mutation.eml', 'sheet.mhtml', 'cidsheet.eml', 'lookahead.html', 'lookahead-2.html', 'lookahead.eml', 'lookahead.mhtml', 'lookahead.xhtml'])
+  test(`${f} is shown exactly as it was checked`, async ({ page }) => {
+    await page.goto('/');
+    await page.setInputFiles('#pick', dir + f);
+    await shown(page);
+    await expect(frame(page).frameLocator('iframe[srcdoc]').locator('body')).toBeAttached();
+    const checked = await frame(page).locator('iframe[srcdoc]').first().evaluate((e) => new DOMParser().parseFromString((e as HTMLIFrameElement).srcdoc, 'text/html').documentElement.outerHTML);
+    const inner = page.frames().find((x) => x.url() === 'about:srcdoc')!;
+    expect(await inner.evaluate(() => document.documentElement.outerHTML)).toBe(checked);
+  });
+
 test('making a tag harmless does not let out a link that was inside it', async ({ page }) => {
   await page.goto('/');
   await page.setInputFiles('#pick', dir + 'ignored-tag.html');

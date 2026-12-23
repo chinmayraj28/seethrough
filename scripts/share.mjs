@@ -1,7 +1,7 @@
 // Draws the picture shown when someone shares a link to the site, and the app
 // icons. node scripts/share.mjs
 import { chromium } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { browser } from './browser.mjs';
 
@@ -49,5 +49,28 @@ for (const [name, size, art] of [['icon-192', 192, svg], ['icon-512', 512, svg],
   await q.screenshot({ path: `public/${name}.png`, omitBackground: art === svg });
   await q.close();
 }
+
+// Some apps only ask for /favicon.ico, and without one show the icon of the parent domain.
+const small = [];
+for (const size of [16, 32, 48]) {
+  const q = await b.newPage({ viewport: { width: size, height: size } });
+  await q.setContent(`<style>body{margin:0}svg{display:block;width:100vw;height:100vh}</style>${svg}`);
+  small.push({ size, png: await q.screenshot({ omitBackground: true }) });
+  await q.close();
+}
+const head = Buffer.alloc(6 + 16 * small.length);
+head.writeUInt16LE(1, 2);
+head.writeUInt16LE(small.length, 4);
+let at = head.length;
+small.forEach(({ size, png }, i) => {
+  const o = 6 + 16 * i;
+  head[o] = head[o + 1] = size;
+  head.writeUInt16LE(1, o + 4);
+  head.writeUInt16LE(32, o + 6);
+  head.writeUInt32LE(png.length, o + 8);
+  head.writeUInt32LE(at, o + 12);
+  at += png.length;
+});
+writeFileSync('public/favicon.ico', Buffer.concat([head, ...small.map((x) => x.png)]));
 await b.close();
 await server.close();

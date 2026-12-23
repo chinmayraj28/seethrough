@@ -2,7 +2,9 @@ import { latin, Reader, utf8 } from './data-bin';
 import { Made, Raw } from './data-values';
 
 export interface Op { at: number; name: string; arg: string }
-export interface Pickle { roots: unknown[]; imports: { name: string; at: number; called: boolean }[]; ops: Op[]; protocol: number; count: number }
+/** `hidden` is set when the file works the name out as it loads, so it cannot be read here. */
+export interface Import { name: string; at: number; called: boolean; risky: boolean; hidden?: boolean }
+export interface Pickle { roots: unknown[]; imports: Import[]; ops: Op[]; protocol: number; count: number }
 
 class Global { constructor(readonly name: string) {} }
 class Mark {}
@@ -30,7 +32,7 @@ const long = (b: Uint8Array): number | bigint | Raw => {
  */
 export function readPickle(b: Uint8Array): Pickle {
   const r = new Reader(b);
-  const ops: Op[] = [], roots: unknown[] = [], imports = new Map<string, { name: string; at: number; called: boolean }>();
+  const ops: Op[] = [], roots: unknown[] = [], imports = new Map<string, Import>();
   let protocol = 0, count = 0;
   let stack: unknown[] = [];
   let memo = new Map<number, unknown>();
@@ -41,8 +43,13 @@ export function readPickle(b: Uint8Array): Pickle {
   const len8 = () => { const n = r.n64(); if (n > r.left) throw bad(); return n; };
   const global = (mod: string, name: string, at: number) => {
     const full = `${mod}.${name}`;
-    if (!imports.has(full)) imports.set(full, { name: full, at, called: false });
+    if (!imports.has(full)) imports.set(full, { name: full, at, called: false, risky: dangerous(mod, name) });
     return new Global(full);
+  };
+  /** A name that cannot be known without running the file. It is treated as the worst case. */
+  const secret = (name: string, at: number) => {
+    if (!imports.has(name)) imports.set(name, { name, at, called: false, risky: true, hidden: true });
+    return new Global(name);
   };
   const show = (v: unknown): unknown => (v instanceof Global ? new Made(v.name) : v);
   const call = (f: unknown, args: unknown, more: [string, unknown][] = []) => {
@@ -124,7 +131,7 @@ export function readPickle(b: Uint8Array): Pickle {
       case 'LONG_BINPUT': store(r.u32()); break;
       case 'MEMOIZE': store(memo.size); break;
       case 'GLOBAL': { const m = line(); push(global(m, line(), at)); break; }
-      case 'STACK_GLOBAL': { const n = pop(), m = pop(); push(global(typeof m === 'string' ? m : 'unknown', typeof n === 'string' ? n : 'unknown', at)); break; }
+      case 'STACK_GLOBAL': { const n = pop(), m = pop(); push(typeof m === 'string' && typeof n === 'string' ? global(m, n, at) : secret('a name worked out while loading', at)); break; }
       case 'INST': { const m = line(), g = global(m, line(), at); push(call(g, toMark())); arg = g.name; break; }
       case 'OBJ': { const x = toMark(); push(call(x[0], x.slice(1))); break; }
       case 'REDUCE': case 'NEWOBJ': { const a = pop(), f = pop(); push(call(f, a)); break; }
@@ -132,9 +139,9 @@ export function readPickle(b: Uint8Array): Pickle {
       case 'BUILD': { const s = pop(), o = stack.at(-1); if (o instanceof Made) o.parts.push(['state', show(s)]); break; }
       case 'PERSID': push(new Made('stored elsewhere', [['id', line()]])); break;
       case 'BINPERSID': push(new Made('stored elsewhere', [['id', show(pop())]])); break;
-      case 'EXT1': push(new Made(`registered extension ${r.u8()}`)); break;
-      case 'EXT2': push(new Made(`registered extension ${r.u16()}`)); break;
-      case 'EXT4': push(new Made(`registered extension ${r.i32()}`)); break;
+      case 'EXT1': push(secret(`registered extension ${r.u8()}`, at)); break;
+      case 'EXT2': push(secret(`registered extension ${r.u16()}`, at)); break;
+      case 'EXT4': push(secret(`registered extension ${r.i32()}`, at)); break;
     }
     if (ops.length < KEEP) ops.push({ at, name, arg });
   }
@@ -145,5 +152,20 @@ export function readPickle(b: Uint8Array): Pickle {
 const RISKY = /^(os|posix|nt|subprocess|sys|shutil|socket|pty|ctypes|runpy|importlib|webbrowser|commands|multiprocessing|asyncio|code|codeop|bdb|pdb|timeit|cProfile|profile|trace|pip|requests|urllib|urllib2|http|ftplib|smtplib|telnetlib|platform|signal|tempfile|pathlib|builtins|__builtin__|__main__|marshal|types|pydoc|idlelib|torch\.hub|numpy\.testing\._private\.utils|operator|functools)(\.|$)/;
 const FINE = /^(builtins|__builtin__)\.(set|frozenset|list|dict|tuple|int|float|bool|str|bytes|bytearray|complex|object|range|slice|print|Exception|\w+Error)$|^(functools\.partial|types\.SimpleNamespace|pathlib\.(Pure)?(Posix|Windows)?Path|operator\.itemgetter|platform\.\w+)$/;
 
-/** Whether loading this name could run commands, reach the network or load more code. */
-export const dangerous = (name: string): boolean => (RISKY.test(name) || /\.(eval|exec|execfile|compile|system|popen|__import__|load_module|loads?|open|getattr|setattr)$/.test(name)) && !FINE.test(name) && !name.startsWith('__main__.');
+const CALLS = /^(eval|exec|execfile|compile|system|popen|__import__|load_module|loads?|open|getattr|setattr)$/;
+
+/**
+ * Whether loading this name could run commands, reach the network or load more
+ * code. A dotted name walks from one object to the next ("os.system" inside any
+ * module that imported os), so every step of it is judged and not only the first.
+ */
+export function dangerous(mod: string, name: string): boolean {
+  const full = `${mod}.${name}`;
+  if (FINE.test(full)) return false;
+  const steps = name.split('.');
+  if (CALLS.test(steps.at(-1)!)) return true;
+  if (steps.length > 1 && steps.some((x, i) => /^__\w+__$/.test(x) || RISKY.test(steps.slice(i).join('.')))) return true;
+  // A plain class from the program that wrote the file.
+  if (mod === '__main__') return /^__\w+__$/.test(name) || RISKY.test(name);
+  return RISKY.test(full);
+}

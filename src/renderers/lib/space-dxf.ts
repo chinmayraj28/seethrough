@@ -105,6 +105,12 @@ function points(e: Ent, cx: number, cy: number): number[] {
   return out;
 }
 
+/** Where an arc from `a` to `z` ends, going forwards and at most once round. No loop, because a file may ask for an angle of any size. */
+export const turnEnd = (a: number, z: number): number => {
+  const T = 2 * Math.PI, d = z - a;
+  return a + (d > T ? T : d > 0 ? d : (d % T) + T);
+};
+
 export function arc(cx: number, cy: number, rx: number, ry: number, tilt: number, a0: number, a1: number, out: number[]): void {
   const n = Math.max(2, Math.min(180, Math.ceil(Math.abs(a1 - a0) / (Math.PI / 72))));
   const c = Math.cos(tilt), s = Math.sin(tilt);
@@ -306,19 +312,17 @@ export function readDxf(b: Uint8Array): Drawing {
       }
       case 'CIRCLE': case 'ARC': {
         const r = val(e, 40), a = e.type === 'ARC' ? val(e, 50) * D : 0;
-        let z = e.type === 'ARC' ? val(e, 51) * D : 2 * Math.PI;
-        while (z <= a) z += 2 * Math.PI;
+        const z = e.type === 'ARC' ? val(e, 51) * D : 2 * Math.PI;
         const p: number[] = [];
-        arc(val(e, 10), val(e, 20), r, r, 0, a, Math.min(z, a + 2 * Math.PI), p);
+        arc(val(e, 10), val(e, 20), r, r, 0, a, turnEnd(a, z), p);
         put(p, 0, o);
         break;
       }
       case 'ELLIPSE': {
         const x = val(e, 11), y = val(e, 21), r = Math.hypot(x, y), k = val(e, 40, 1) * (flip ? -1 : 1), a = val(e, 41);
-        let z = val(e, 42, 2 * Math.PI);
-        while (z <= a) z += 2 * Math.PI;
+        const z = val(e, 42, 2 * Math.PI);
         const p: number[] = [];
-        arc(val(e, 10), val(e, 20), r, r * k, Math.atan2(y, x), a, Math.min(z, a + 2 * Math.PI), p);
+        arc(val(e, 10), val(e, 20), r, r * k, Math.atan2(y, x), a, turnEnd(a, z), p);
         put(p);
         break;
       }

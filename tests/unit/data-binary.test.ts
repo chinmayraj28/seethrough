@@ -80,6 +80,7 @@ describe('certificates and keys', () => {
   });
 });
 
+const split = (s: string) => [s.slice(0, s.lastIndexOf('.')), s.slice(s.lastIndexOf('.') + 1)] as const;
 describe('pickles', () => {
   it('lists what would be imported and never runs it', () => {
     const p = readPickle(bytes('bad.pkl'));
@@ -87,8 +88,19 @@ describe('pickles', () => {
     expect(p.imports.every((i) => i.called)).toBe(true);
   });
   it('knows which names are risky', () => {
-    for (const n of ['os.system', 'posix.system', 'subprocess.Popen', 'builtins.eval', '__builtin__.exec', 'webbrowser.open', 'numpy.load']) expect(dangerous(n), n).toBe(true);
-    for (const n of ['collections.OrderedDict', 'builtins.set', 'numpy.core.multiarray._reconstruct', 'datetime.datetime']) expect(dangerous(n), n).toBe(false);
+    for (const n of ['os.system', 'posix.system', 'subprocess.Popen', 'builtins.eval', '__builtin__.exec', 'webbrowser.open', 'numpy.load', '__main__.eval', '__main__.system', '__main__.__builtins__']) expect(dangerous(...split(n)), n).toBe(true);
+    // One module, then a walk through what it imported.
+    for (const [m, n] of [['__main__', 'os.system'], ['__main__', '__builtins__.eval'], ['numpy', 'os.execv'], ['shop.models', 'subprocess.run'], ['collections', 'OrderedDict.__class__']] as const) expect(dangerous(m, n), n).toBe(true);
+    for (const n of ['collections.OrderedDict', 'builtins.set', 'numpy.core.multiarray._reconstruct', 'datetime.datetime', '__main__.Boat', 'scipy.signal._ltisys.TransferFunction']) expect(dangerous(...split(n)), n).toBe(false);
+    expect(dangerous('__main__', 'Boat.Engine')).toBe(false);
+  });
+  it('treats a name it cannot read as dangerous', () => {
+    // The module name is the result of a call, so it is not known until Python runs it.
+    const built = '\x80\x04cbuiltins\nstr\n\x8c\x02os\x85R\x8c\x06system\x93.';
+    for (const s of [built, '\x80\x02\x82\x01.']) {
+      const p = readPickle(Uint8Array.from(s, (c) => c.charCodeAt(0)));
+      expect(p.imports.some((i) => i.hidden && i.risky)).toBe(true);
+    }
   });
   it('stops at damage', () => expect(() => readPickle(bytes('safe.pkl').subarray(0, 40))).toThrow());
 });

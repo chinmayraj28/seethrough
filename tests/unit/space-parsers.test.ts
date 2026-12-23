@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { parseGcode } from '../../src/renderers/lib/space-gcode';
-import { aci, bulge, mtext, plain, readDxf, spline } from '../../src/renderers/lib/space-dxf';
+import { aci, bulge, mtext, plain, readDxf, spline, turnEnd } from '../../src/renderers/lib/space-dxf';
 import { cellOf, formula, isAtomXyz, parseCif, parseMol2, parsePdb, parseSdf, parseXyz, readCif, symop } from '../../src/renderers/lib/space-mol';
 import { ribbon, strands } from '../../src/renderers/lib/space-ribbon';
 import { lzf, parseLas, parsePcd, parsePts } from '../../src/renderers/lib/space-points';
@@ -149,5 +149,16 @@ describe('point clouds', () => {
     expect(parsePts(enc('1 2 3\n4 5 6\n')).n).toBe(2);
     expect(() => parsePts(enc('9\n1 2 3\n'))).toThrow('ends too early');
     expect(() => parsePts(enc('hello there\n'.repeat(30)))).toThrow('not a readable list');
+  });
+});
+
+describe('arcs with any angle', () => {
+  it('ends after the start, at most once round, without counting up to it', () => {
+    const T = 2 * Math.PI;
+    expect(turnEnd(0, T)).toBeCloseTo(T);
+    expect(turnEnd(6, 1)).toBeCloseTo(1 + T);
+    expect(turnEnd(1, 1)).toBeCloseTo(1 + T);
+    expect(turnEnd(0, 50)).toBeCloseTo(T);
+    for (const [a, z] of [[1e17, 0], [-1e300, 5], [5, -1e300], [Infinity, 0], [NaN, 1]] as const) turnEnd(a, z);
   });
 });

@@ -141,12 +141,14 @@ export function openTar(b: Uint8Array, kind = 'Tar'): Archive {
   };
   const entries: Entry[] = [];
   let p = 0, long = '', pax: Record<string, string> = {};
+  // Every header moves forward by at least one block, or reading stops.
+  const ok = (n: number) => { if (!Number.isSafeInteger(n) || n < 0) throw new Error('This tar archive is damaged. It gives a file an impossible size.'); return n; };
   while (p + 512 <= b.length && entries.length < MAX_ENTRIES) {
     if (v[p] === 0) { p += 512; continue; }
     let sum = 256;
     for (let i = 0; i < 512; i++) if (i < 148 || i >= 156) sum += v[p + i]!;
     if (Math.abs(sum - num(p + 148, 8)) > 0) { if (!entries.length) throw new Error('This is not a readable tar archive.'); break; }
-    let n = num(p + 124, 12);
+    let n = ok(num(p + 124, 12));
     const type = String.fromCharCode(v[p + 156]! || 48);
     const body = p + 512;
     if (type === 'L') { long = str(body, n); p = body + Math.ceil(n / 512) * 512; continue; }
@@ -155,7 +157,7 @@ export function openTar(b: Uint8Array, kind = 'Tar'): Archive {
       p = body + Math.ceil(n / 512) * 512;
       continue;
     }
-    if (pax.size) n = +pax.size;
+    if (pax.size) n = ok(+pax.size);
     const prefix = startsWith(v, 'ustar\0', p + 257) ? str(p + 345, 155) : '';
     const path = pax.path ?? (long || (prefix ? `${prefix}/${str(p, 100)}` : str(p, 100)));
     const link = type === '1' || type === '2' ? (pax.linkpath ?? str(p + 157, 100)) : undefined;

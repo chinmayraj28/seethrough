@@ -15,6 +15,18 @@ describe('archives', () => {
       expect(text(await e.read()).trim()).toBe('hello from inside');
     });
 
+  it('refuses a tar whose sizes would send it backwards', async () => {
+    for (const [at, type] of [['-0000001000', 'L'], ['-0000001000', '0'], ['-0000001000', 'x']] as const) {
+      const b = load('a.tar').slice(0, 2048);
+      b.set(new TextEncoder().encode(`${at}\0`), 124);
+      b[156] = type.charCodeAt(0);
+      b.fill(32, 148, 156);
+      const sum = b.subarray(0, 512).reduce((n, x) => n + x, 0);
+      b.set(new TextEncoder().encode(`${sum.toString(8).padStart(6, '0')}\0 `), 148);
+      await expect((async () => openArchive(b, 'a.tar'))()).rejects.toThrow('impossible size');
+    }
+  });
+
   it('stops zstd at the cap, whatever size the file claims', async () => {
     await expect(zstd(load('a.tar.zst'), 1000)).rejects.toThrow('it was stopped');
     expect((await zstd(load('a.tar.zst'))).length).toBeGreaterThan(1000);
